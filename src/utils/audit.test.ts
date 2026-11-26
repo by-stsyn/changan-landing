@@ -6,6 +6,7 @@ import {
   formatTransmission,
   formatColor,
   formatEngineVolume,
+  formatEngineType,
 } from "./format";
 import {
   normalizeCalltouchPhone,
@@ -55,6 +56,7 @@ test("vehicle attribute localization converts raw feed values to Russian", () =>
   assert.equal(formatBodyType("suv"), "Внедорожник");
   assert.equal(formatBodyType("liftback"), "Лифтбек");
   assert.equal(formatBodyType("pickup"), "Пикап");
+  assert.equal(formatBodyType("flatbed_truck"), "Коммерческий");
   assert.equal(formatTransmission("robotized"), "Робот");
   assert.equal(formatTransmission("automatic"), "Автомат");
   assert.equal(formatColor("red"), "Красный");
@@ -62,9 +64,11 @@ test("vehicle attribute localization converts raw feed values to Russian", () =>
   assert.equal(formatColor("grey"), "Серый");
   assert.equal(formatEngineVolume("1494"), "1.5 л");
   assert.equal(formatEngineVolume(1987), "2.0 л");
+  assert.equal(formatEngineType("petrol"), "Бензин (АИ-92 / АИ-95)");
+  assert.equal(formatEngineType("diesel"), "Дизель");
 });
 
-test("deployment configuration includes .htaccess SPA routing and proxy rules", async () => {
+test("deployment configuration, Calltouch/Web3Forms lead pipeline, and Yandex Maps JS API 2.1 are present without Supabase", async () => {
   const fs = await import("node:fs");
   const path = await import("node:path");
 
@@ -80,9 +84,18 @@ test("deployment configuration includes .htaccess SPA routing and proxy rules", 
   assert.match(proxyContent, /maxposter\.ru/);
   assert.match(proxyContent, /changan-feed\.xml/);
 
-  // Verify .gitignore exists and ignores node_modules and .env
-  const gitignoreContent = fs.readFileSync(path.resolve(process.cwd(), ".gitignore"), "utf-8");
-  assert.match(gitignoreContent, /node_modules\//);
-  assert.match(gitignoreContent, /\.env/);
-});
+  // Verify Yandex Maps JS API 2.1 is configured in Contacts.tsx without iframe
+  const contactsContent = fs.readFileSync(path.resolve(process.cwd(), "src/components/Contacts.tsx"), "utf-8");
+  assert.match(contactsContent, /https:\/\/api-maps\.yandex\.ru\/2\.1\/\?lang=ru_RU/);
+  assert.match(contactsContent, /yandex-maps-api-script/);
+  assert.match(contactsContent, /suppressMapOpenBlock:\s*true/);
+  assert.match(contactsContent, /yandexMapDisablePoiInteractivity:\s*true/);
+  assert.doesNotMatch(contactsContent, /<iframe/i);
 
+  // Verify submitLead.ts has Calltouch + Web3Forms + Metrika and zero Supabase references
+  const submitLeadContent = fs.readFileSync(path.resolve(process.cwd(), "src/utils/submitLead.ts"), "utf-8");
+  assert.match(submitLeadContent, /sendToCalltouch/);
+  assert.match(submitLeadContent, /api\.web3forms\.com\/submit/);
+  assert.match(submitLeadContent, /reachGoal",\s*"forma"/);
+  assert.doesNotMatch(submitLeadContent, /supabase/i);
+});

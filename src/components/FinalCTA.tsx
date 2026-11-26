@@ -1,91 +1,90 @@
-import { MapPin, Phone, Clock } from "lucide-react";
+import { MapPin, Phone, Clock, ShieldCheck } from "lucide-react";
 import LeadForm from "./LeadForm";
+import Contacts, { YandexMapEmbed } from "./Contacts";
+
+export { YandexMapEmbed };
 
 export default function FinalCTA() {
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-gray-950 rounded-3xl overflow-hidden relative">
-          <div className="absolute inset-0 overflow-hidden">
-            <img
-              src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg"
-              alt="Changan showroom"
-              className="w-full h-full object-cover opacity-20"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-950/95 to-gray-900" />
-          </div>
+    <section id="contacts" className="py-14 sm:py-20 bg-white border-t border-zinc-200/80 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* 1. Light-Theme Personal Offer & Lead Form Card */}
+        <div className="bg-zinc-50 border border-zinc-200/90 rounded-lg p-5 sm:p-8 lg:p-10 shadow-xs">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-600 mb-2">
+                  <ShieldCheck className="w-4 h-4 text-orange-600 shrink-0" />
+                  <span>Официальный дилер в Санкт-Петербурге</span>
+                </div>
 
-          <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
-
-          <div className="relative grid lg:grid-cols-2 gap-10 p-8 md:p-12">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/30 rounded-full px-3 py-1 mb-5">
-                <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-                <span className="text-orange-400 text-xs font-semibold uppercase tracking-wide">Персональное предложение</span>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-900 tracking-tight leading-tight mb-3">
+                  Получите персональное{" "}
+                  <span className="font-semibold text-orange-600">ценовое предложение</span>
+                </h2>
+                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                  Оставьте заявку — старший менеджер отдела продаж свяжется с вами за 5 минут, подтвердит наличие автомобиля и зафиксирует финальную цену с подарками.
+                </p>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-3">
-                Получите
-                <br />
-                <span className="text-orange-500">персональное</span>
-                <br />
-                предложение
-              </h2>
-              <p className="text-gray-400 mb-8 text-sm leading-relaxed">
-                Оставьте заявку — менеджер перезвонит за 5 минут, подберёт автомобиль и рассчитает максимальную выгоду
-              </p>
+              <div className="grid sm:grid-cols-3 gap-3.5 pt-1">
+                <div className="p-3.5 rounded-lg bg-white border border-zinc-200/90 shadow-2xs">
+                  <div className="flex items-center gap-2 text-orange-600 text-xs font-semibold mb-1">
+                    <MapPin size={14} className="shrink-0" />
+                    <span>Адрес салона</span>
+                  </div>
+                  <div className="text-zinc-900 text-xs sm:text-sm font-medium leading-snug">
+                    г. СПб, ул. Малая Балканская, д. 57
+                  </div>
+                </div>
 
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin size={16} className="text-orange-500" />
+                <div className="p-3.5 rounded-lg bg-white border border-zinc-200/90 shadow-2xs">
+                  <div className="flex items-center gap-2 text-orange-600 text-xs font-semibold mb-1">
+                    <Phone size={14} className="shrink-0" />
+                    <span>Отдел продаж</span>
                   </div>
-                  <div>
-                    <div className="text-white text-sm font-semibold">Адрес</div>
-                    <div className="text-gray-400 text-xs">г. Санкт-Петербург, ул. Малая Балканская, д.57</div>
-                  </div>
+                  <a
+                    href="tel:+78127608508"
+                    className="text-zinc-900 hover:text-orange-600 text-xs sm:text-sm font-bold transition-colors tabular-nums"
+                  >
+                    +7 (812) 760-85-08
+                  </a>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Phone size={16} className="text-orange-500" />
+
+                <div className="p-3.5 rounded-lg bg-white border border-zinc-200/90 shadow-2xs">
+                  <div className="flex items-center gap-2 text-orange-600 text-xs font-semibold mb-1">
+                    <Clock size={14} className="shrink-0" />
+                    <span>Режим работы</span>
                   </div>
-                  <div>
-                    <div className="text-white text-sm font-semibold">Телефон</div>
-<a 
-                      href="tel:+78127608508" 
-                      className="text-orange-400 text-xs hover:text-orange-300 transition-colors"
-                      onClick={() => {
-                        if (typeof window !== 'undefined' && window.ym) {
-                          window.ym(108557355, 'reachGoal', 'zvonok');
-                        }
-                      }}
-                    >
-                      +7 (812) 760-85-08
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Clock size={16} className="text-orange-500" />
-                  </div>
-                  <div>
-                    <div className="text-white text-sm font-semibold">Режим работы</div>
-                    <div className="text-gray-400 text-xs">Ежедневно: 9:00 — 21:00</div>
+                  <div className="text-zinc-900 text-xs sm:text-sm font-medium tabular-nums">
+                    Ежедневно: 9:00 — 21:00
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <div className="text-white font-bold text-lg mb-1">Ждем вашей заявки</div>
-                <div className="text-gray-400 text-sm mb-5">Обработаем в течение 5 минут</div>
-<LeadForm formType="final_cta" submitLabel="Получить персональное предложение" dark />
+            <div className="lg:col-span-5">
+              <div className="bg-white border border-zinc-200/90 rounded-lg p-5 sm:p-7 shadow-sm">
+                <div className="text-zinc-900 font-bold text-base sm:text-lg tracking-tight mb-1">
+                  Запрос дилерского предложения
+                </div>
+                <div className="text-zinc-500 text-xs mb-5">
+                  Фиксация цены и резерв автомобиля без предоплаты
+                </div>
+                <LeadForm
+                  formType="final_cta"
+                  submitLabel="Получить персональное предложение"
+                  extraFields={{
+                    "Предложение": "Персональное ценовое предложение и резерв со склада",
+                  }}
+                />
               </div>
             </div>
           </div>
         </div>
+
+        {/* 2. Dealership Contacts & Direct Yandex Maps JS API 2.1 Section */}
+        <Contacts />
       </div>
     </section>
   );

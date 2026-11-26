@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone, ArrowRight } from "lucide-react";
 
 interface StickyButtonProps {
   onClick: () => void;
@@ -10,7 +10,7 @@ export default function StickyButton({ onClick }: StickyButtonProps) {
 
   useEffect(() => {
     function onScroll() {
-      setVisible(window.scrollY > 400);
+      setVisible(window.scrollY > 450);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,27 +18,24 @@ export default function StickyButton({ onClick }: StickyButtonProps) {
 
   return (
     <div
-      className={`fixed bottom-5 right-4 z-50 flex flex-col gap-2 transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
+      className={`fixed bottom-4 right-4 z-40 flex items-center gap-2 transition-all duration-200 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+      }`}
     >
-<a
+      <a
         href="tel:+78127608508"
-        className="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-green-300/50 flex items-center justify-center transition-all duration-200 hover:scale-110"
-        aria-label="Позвонить"
-        onClick={() => {
-          if (typeof window !== 'undefined' && window.ym) {
-            window.ym(108557355, 'reachGoal', 'zvonok');
-          }
-        }}
+        className="w-11 h-11 bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 rounded-md shadow-lg flex items-center justify-center transition-colors duration-150"
+        aria-label="Позвонить в отдел продаж"
       >
-        <Phone size={20} />
+        <Phone size={18} className="text-orange-600" />
       </a>
 
       <button
         onClick={onClick}
-        className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-5 rounded-full shadow-lg hover:shadow-orange-300/50 transition-all duration-200 hover:scale-105 text-sm whitespace-nowrap flex items-center gap-2"
+        className="h-11 bg-orange-600 hover:bg-orange-500 text-white font-semibold px-4 rounded-md shadow-lg transition-all duration-150 text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 group"
       >
-        <MessageCircle size={16} />
-        Получить предложение
+        <span>Получить предложение</span>
+        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
       </button>
     </div>
   );

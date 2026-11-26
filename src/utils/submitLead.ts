@@ -1,5 +1,5 @@
 import { sendToCalltouch, getStoredUtmParams, persistUtmParams } from "../components/calltouch";
-import { FUNCTIONS_URL, supabase } from "../lib/supabase";
+import { sendToDnm } from "./dnm";
 
 export interface SubmitApplicationParams {
   name?: string;
@@ -30,6 +30,7 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
 
   persistUtmParams();
   const utm = getStoredUtmParams();
+  const pageUrl = typeof window !== "undefined" ? window.location.href : "https://sale.pragmatika-changanauto.ru/";
 
   // Save backup record locally
   try {
@@ -49,12 +50,20 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     // ignore storage errors
   }
 
+  const extraLines = Object.entries(extraFields)
+    .filter(([, val]) => val && String(val).trim() !== "")
+    .map(([key, val]) => `${key}: ${String(val).trim()}`);
+
+  const enrichedCalltouchComment = [calltouchComment, ...extraLines]
+    .filter(Boolean)
+    .join("\n");
+
   // 1. Calltouch submission
   const calltouchPromise = sendToCalltouch({
     fio: name || "Не указано",
     phone,
     subject: calltouchSubject,
-    comment: calltouchComment,
+    comment: enrichedCalltouchComment,
     tags: calltouchTags,
   });
 
@@ -80,8 +89,9 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
           ...(utm.utm_source ? { "UTM Source": utm.utm_source } : {}),
           ...(utm.utm_medium ? { "UTM Medium": utm.utm_medium } : {}),
           ...(utm.utm_campaign ? { "UTM Campaign": utm.utm_campaign } : {}),
+          ...(utm.utm_content ? { "UTM Content": utm.utm_content } : {}),
           ...(utm.utm_term ? { "UTM Term": utm.utm_term } : {}),
-          "Страница заявки": typeof window !== "undefined" ? window.location.href : "",
+          "Страница заявки": pageUrl,
         }),
       });
       return response.ok || response.status === 200;
@@ -90,46 +100,25 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     }
   })();
 
-  // 3. Optional Supabase Edge Function submission if configured
-  const supabasePromise = (async (): Promise<boolean> => {
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    if (!supabaseUrl || supabaseUrl.includes("placeholder")) {
-      return false;
-    }
-    try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token || import.meta.env.VITE_SUPABASE_ANON_KEY;
-      const res = await fetch(`${FUNCTIONS_URL}/submit-lead`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          name: name || "Не указано",
-          phone,
-          carTitle,
-          carId,
-          formType,
-          source: utm.utm_source || "direct",
-          utmMedium: utm.utm_medium || "",
-          utmCampaign: utm.utm_campaign || "",
-          utmTerm: utm.utm_term || "",
-        }),
-      });
-      return res.ok;
-    } catch {
-      return false;
-    }
-  })();
+  // 3. Changan DNM Portal submission (via /dnm.php proxy + retry queue)
+  const dnmPromise = sendToDnm({
+    name,
+    phone,
+    formType,
+    carTitle,
+    carId,
+    extraFields,
+    utm,
+    pageUrl,
+  });
 
-  const [ctResult, w3Result, sbResult] = await Promise.all([
+  const [ctResult, w3Result, dnmResult] = await Promise.all([
     calltouchPromise,
     web3FormsPromise,
-    supabasePromise,
+    dnmPromise,
   ]);
 
-  const delivered = ctResult || w3Result || sbResult;
+  const delivered = ctResult || w3Result || dnmResult;
 
   if (delivered) {
     if (typeof window !== "undefined" && window.ym) {

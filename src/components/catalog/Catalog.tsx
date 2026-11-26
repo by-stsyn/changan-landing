@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { RefreshCw, AlertCircle } from "lucide-react";
+import { RefreshCw, AlertCircle, Car as CarIcon } from "lucide-react";
 import { Car, Filters } from "../../types/car";
 import { useCars } from "../../hooks/useCars";
 import CarCard from "./CarCard";
@@ -13,14 +13,14 @@ interface CatalogProps {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-      <div className="aspect-[4/3] bg-gray-200 animate-pulse" />
-      <div className="p-4 space-y-3">
-        <div className="h-4 bg-gray-200 rounded animate-pulse w-3/4" />
-        <div className="h-3 bg-gray-200 rounded animate-pulse w-1/2" />
-        <div className="h-3 bg-gray-200 rounded animate-pulse w-full" />
-        <div className="h-8 bg-gray-200 rounded animate-pulse w-full" />
-        <div className="h-10 bg-orange-100 rounded-xl animate-pulse" />
+    <div className="bg-white rounded-lg border border-zinc-200/90 overflow-hidden">
+      <div className="aspect-[4/3] bg-zinc-200 animate-pulse" />
+      <div className="p-5 space-y-3">
+        <div className="h-4 bg-zinc-200 rounded animate-pulse w-3/4" />
+        <div className="h-3 bg-zinc-200 rounded animate-pulse w-1/2" />
+        <div className="h-3 bg-zinc-200 rounded animate-pulse w-full" />
+        <div className="h-8 bg-zinc-200 rounded animate-pulse w-full" />
+        <div className="h-10 bg-zinc-100 rounded-md animate-pulse" />
       </div>
     </div>
   );
@@ -45,20 +45,26 @@ export default function Catalog({ onBook }: CatalogProps) {
   const hasMore = visibleCount < filteredCars.length;
 
   return (
-    <section id="catalog" className="py-16 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="mb-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-3 py-1 mb-3">
-            <span className="text-orange-600 text-xs font-semibold uppercase tracking-wide">Каталог</span>
+    <section id="catalog" className="py-14 sm:py-20 bg-zinc-50 border-b border-zinc-200/80 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-600 mb-2.5">
+            <CarIcon className="w-4 h-4 text-orange-600 shrink-0" />
+            <span>Склад официального дилера</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-2">
-            Автомобили в наличии
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-900 tracking-tight leading-tight mb-2.5">
+            Автомобили Changan{" "}
+            <span className="font-semibold text-zinc-900">в наличии</span>
           </h2>
           {!loading && (
-            <p className="text-gray-500 text-sm">
-              Найдено автомобилей: <span className="text-orange-500 font-bold">{filteredCars.length}</span>
+            <p className="text-zinc-500 text-sm tabular-nums">
+              Доступно к покупке и бронированию:{" "}
+              <span className="text-zinc-900 font-semibold">{filteredCars.length}</span>
               {total > 0 && total !== filteredCars.length && (
-                <span className="text-gray-400"> из {total}</span>
+                <span className="text-zinc-400"> из {total} авто с ЭПТС</span>
+              )}
+              {total > 0 && total === filteredCars.length && (
+                <span className="text-zinc-400"> авто с действующим ЭПТС</span>
               )}
             </p>
           )}
@@ -69,17 +75,17 @@ export default function Catalog({ onBook }: CatalogProps) {
         )}
 
         {error && (
-          <div className="flex flex-col items-center justify-center py-16 gap-3 text-center">
-            <div className="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center">
-              <AlertCircle size={24} className="text-red-400" />
+          <div className="flex flex-col items-center justify-center py-16 gap-3 text-center bg-white rounded-lg border border-zinc-200/90 p-8">
+            <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center">
+              <AlertCircle size={22} className="text-red-500" />
             </div>
-            <div className="text-gray-700 font-semibold">Не удалось загрузить каталог</div>
-            <div className="text-gray-400 text-sm max-w-xs">
+            <div className="text-zinc-900 font-semibold">Не удалось загрузить каталог</div>
+            <div className="text-zinc-500 text-sm max-w-xs">
               Проверьте соединение с интернетом и попробуйте обновить страницу
             </div>
             <button
               onClick={() => window.location.reload()}
-              className="flex items-center gap-2 bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors mt-2"
+              className="flex items-center gap-2 bg-orange-600 text-white px-4 py-2.5 rounded-md text-sm font-semibold hover:bg-orange-500 transition-colors mt-2"
             >
               <RefreshCw size={14} />
               Обновить
@@ -87,7 +93,7 @@ export default function Catalog({ onBook }: CatalogProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {loading
             ? Array.from({ length: SKELETON_COUNT }).map((_, i) => <SkeletonCard key={i} />)
             : visibleCars.map((car) => (
@@ -96,17 +102,17 @@ export default function Catalog({ onBook }: CatalogProps) {
         </div>
 
         {!loading && filteredCars.length === 0 && !error && (
-          <div className="text-center py-16">
-            <div className="text-gray-400 text-lg mb-2">Автомобили не найдены</div>
-            <div className="text-gray-300 text-sm">Попробуйте изменить параметры фильтров</div>
+          <div className="text-center py-16 bg-white rounded-lg border border-zinc-200/90">
+            <div className="text-zinc-700 font-semibold text-base mb-1">Автомобили по заданным фильтрам не найдены</div>
+            <div className="text-zinc-400 text-sm">Попробуйте сбросить или изменить параметры подбора</div>
           </div>
         )}
 
         {hasMore && (
-          <div className="text-center mt-8">
+          <div className="text-center mt-10">
             <button
               onClick={() => setVisibleCount((c) => c + 6)}
-              className="bg-white hover:bg-gray-50 border-2 border-orange-500 text-orange-500 font-bold px-8 py-3 rounded-xl transition-all duration-200 hover:shadow-md text-sm"
+              className="bg-white hover:bg-zinc-900 border border-zinc-300 hover:border-zinc-900 text-zinc-900 hover:text-white font-semibold px-8 py-3 rounded-md transition-all duration-150 shadow-xs text-sm tabular-nums whitespace-nowrap"
             >
               Показать ещё ({filteredCars.length - visibleCount})
             </button>

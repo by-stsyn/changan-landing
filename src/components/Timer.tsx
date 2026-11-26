@@ -10,7 +10,6 @@ export default function Timer() {
     if (stored) {
       let target = parseInt(stored, 10);
       if (target > now) return target;
-      // If cycle expired, calculate next 6-day cycle forward
       while (target <= now) {
         target += CYCLE_MS;
       }
@@ -30,7 +29,6 @@ export default function Timer() {
       const now = Date.now();
       let diff = targetTime - now;
 
-      // When timer expires, restart the 6-day cycle in a loop
       if (diff <= 0) {
         let nextTarget = targetTime;
         while (nextTarget <= now) {
@@ -57,39 +55,28 @@ export default function Timer() {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   const units = [
-    { value: pad(days), label: "дней", short: "ДН" },
-    { value: pad(hours), label: "часов", short: "ЧАС" },
-    { value: pad(minutes), label: "минут", short: "МИН" },
-    { value: pad(seconds), label: "секунд", short: "СЕК" },
+    { value: pad(days), label: "дней", short: "дн" },
+    { value: pad(hours), label: "часов", short: "ч" },
+    { value: pad(minutes), label: "минут", short: "мин" },
+    { value: pad(seconds), label: "секунд", short: "сек" },
   ];
 
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2">
+    <div className="flex items-center justify-center gap-1 sm:gap-2 max-w-full">
       {units.map(({ value, label, short }, i) => (
-        <div key={label} className="flex items-center gap-1.5 sm:gap-2">
-          {/* Segment display cell with brushed metal bevel and crisp contrast */}
-          <div className="relative flex flex-col items-center justify-center bg-[#0d121b] border border-white/12 border-t-white/20 rounded-md px-2.5 sm:px-3 py-1.5 sm:py-2 min-w-[50px] sm:min-w-[58px] shadow-md shadow-black/40">
-            {/* Subtle top bezel hairline */}
-            <div className="absolute top-0 inset-x-2 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-            
-            {/* Bold, sharp tabular mono digits */}
-            <div className="text-xl sm:text-2xl lg:text-[26px] font-mono font-bold tabular-nums text-white leading-tight tracking-tight">
+        <div key={label} className="flex items-center gap-1 sm:gap-2">
+          <div className="flex flex-col items-center justify-center bg-white border border-zinc-200/90 rounded-md px-2 sm:px-3 py-1 sm:py-1.5 min-w-[42px] sm:min-w-[54px] shadow-2xs">
+            <div className="text-lg sm:text-xl lg:text-2xl font-mono font-bold tabular-nums text-zinc-900 leading-tight tracking-tight">
               {value}
             </div>
-
-            {/* Micro-typographic metric label */}
-            <div className="text-[9px] sm:text-[10px] text-zinc-400 font-medium tracking-[0.14em] uppercase mt-0.5 select-none">
+            <div className="text-[9px] sm:text-[10px] text-zinc-500 font-medium uppercase tracking-wider mt-0.5 select-none">
               <span className="hidden sm:inline">{label}</span>
               <span className="sm:hidden">{short}</span>
             </div>
           </div>
 
-          {/* Precision hairline separator */}
           {i < units.length - 1 && (
-            <div className="flex flex-col gap-1 items-center justify-center py-1 opacity-60">
-              <span className="w-1 h-1 rounded-full bg-orange-400/80" />
-              <span className="w-1 h-1 rounded-full bg-orange-400/80" />
-            </div>
+            <span className="text-orange-500 font-bold text-sm sm:text-base select-none">:</span>
           )}
         </div>
       ))}

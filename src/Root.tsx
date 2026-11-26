@@ -3,6 +3,7 @@ import App from "./App";
 import CarDetailRoute from "./pages/CarDetailRoute";
 import PrivacyPolicyModal from "./components/PrivacyPolicyModal";
 import { persistUtmParams } from "./components/calltouch";
+import { flushDnmQueue } from "./utils/dnm";
 
 export default function Root() {
   const [path, setPath] = useState(window.location.pathname);
@@ -10,9 +11,18 @@ export default function Root() {
 
   useEffect(() => {
     persistUtmParams();
+    flushDnmQueue();
     // Scroll to top immediately when route changes
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [path]);
+
+  useEffect(() => {
+    const onOnline = () => {
+      flushDnmQueue();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, []);
 
   useEffect(() => {
     function onPopState() {
@@ -30,8 +40,7 @@ export default function Root() {
       setIsPrivacyModalOpen(true);
     }
 
-    // Intercept clicks on any privacy policy links so they open reliably in-app
-    // without being blocked by iframe sandbox restrictions
+    // Intercept clicks on any privacy policy links and track all tel: clicks in Yandex.Metrika
     function onGlobalClick(e: MouseEvent) {
       const target = (e.target as HTMLElement).closest("a");
       if (target) {
@@ -39,6 +48,14 @@ export default function Root() {
         if (href.includes("privacy-policy")) {
           e.preventDefault();
           setIsPrivacyModalOpen(true);
+        } else if (href.startsWith("tel:")) {
+          try {
+            if (typeof window !== "undefined" && window.ym) {
+              window.ym(108557355, "reachGoal", "zvonok");
+            }
+          } catch {
+            // ignore analytics error
+          }
         }
       }
     }

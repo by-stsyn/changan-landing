@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback } from "react";
 import { Car } from "./types/car";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -22,24 +22,6 @@ export default function App() {
   const [bookingCar, setBookingCar] = useState<Car | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [finalPriceOpen, setFinalPriceOpen] = useState(false);
-
-  // === НАЧАЛО: БУДИЛЬНИК ДЛЯ БАЗЫ ДАННЫХ (Supabase) ===
-  useEffect(() => {
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-    
-    if (supabaseUrl && supabaseKey) {
-      // Фоновый пинг, чтобы база не засыпала от неактивности
-      fetch(`${supabaseUrl}/rest/v1/leads?select=id&limit=1`, {
-        method: 'GET',
-        headers: {
-          'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`
-        }
-      }).catch(() => {}); // Ошибки (например от AdBlock) тихо игнорируем
-    }
-  }, []);
-  // === КОНЕЦ БУДИЛЬНИКА ===
 
   const scrollToCatalog = useCallback(() => {
     catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

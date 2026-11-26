@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, Gift } from "lucide-react";
+import { X, Percent, ShieldCheck } from "lucide-react";
 import LeadForm from "./LeadForm";
 
 export default function ExitIntent() {
@@ -20,7 +20,7 @@ export default function ExitIntent() {
       document.addEventListener("mouseleave", handleMouseLeave);
 
       return () => document.removeEventListener("mouseleave", handleMouseLeave);
-    }, 5000);
+    }, 10000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -43,33 +43,48 @@ export default function ExitIntent() {
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} />
-      <div className="relative bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-orange-500/10" />
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={close} />
+      <div className="relative bg-white rounded-lg w-full max-w-md shadow-2xl overflow-hidden border border-zinc-200 animate-fade-in">
+        <div className="bg-zinc-50 p-5 text-zinc-900 relative border-b border-zinc-200">
           <button
             onClick={close}
-            className="absolute top-3 right-3 w-7 h-7 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 bg-white hover:bg-zinc-100 border border-zinc-200 rounded-md flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors"
+            aria-label="Закрыть"
           >
-            <X size={14} />
+            <X size={16} />
           </button>
-          <div className="relative">
-            <div className="w-14 h-14 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Gift size={26} className="text-orange-400" />
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-orange-50 border border-orange-200 rounded-lg flex items-center justify-center flex-shrink-0 text-orange-600">
+              <Percent className="w-5 h-5" />
             </div>
-            <div className="text-white font-black text-xl mb-1">Подождите!</div>
-            <div className="text-orange-400 text-sm font-semibold">Специальное предложение только для вас</div>
+            <div>
+              <div className="text-zinc-900 font-bold text-lg leading-tight">
+                Персональный бонус руководителя
+              </div>
+              <div className="text-zinc-500 text-xs mt-0.5">
+                Специальная квота официального дилера Changan
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="p-5">
-          <div className="bg-orange-50 border border-orange-100 rounded-xl p-3 mb-4 text-center">
-            <div className="text-orange-700 font-black text-2xl mb-0.5">−100 000 ₽</div>
-            <div className="text-orange-600 text-xs font-semibold">дополнительная выгода при заявке прямо сейчас</div>
+          <div className="bg-zinc-50 border border-zinc-200/90 rounded-md p-3.5 mb-4 flex items-center justify-between">
+            <div>
+              <div className="text-xs text-zinc-500 font-medium">Дополнительная привилегия:</div>
+              <div className="text-zinc-900 font-bold text-xl tabular-nums mt-0.5">−100 000 ₽ к цене</div>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-orange-600">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Квота салона</span>
+            </div>
           </div>
           <LeadForm
             formType="exit_intent"
-            submitLabel="Получить выгоду −100 000 ₽"
+            submitLabel="Зафиксировать выгоду −100 000 ₽"
+            extraFields={{
+              "Привилегия": "Персональный бонус руководителя −100 000 ₽ к цене (Квота салона)",
+            }}
             onSuccess={() => setTimeout(close, 2500)}
           />
         </div>

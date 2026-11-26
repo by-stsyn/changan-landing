@@ -1,14 +1,24 @@
+export interface EquipmentGroup {
+  name: string;
+  items: string[];
+}
+
 export interface Car {
   id: string;
   dealer: string;
   brand: string;
   model: string;
+  generation?: string;
   modification: string;
   complectation: string;
   year: string;
   bodyType: string;
+  bodyConfiguration?: string;
+  doors?: string;
   color: string;
   engineVolume: string;
+  enginePower?: string;
+  engineType?: string;
   transmission: string;
   drive: string;
   mileage: number;
@@ -21,6 +31,8 @@ export interface Car {
   photos: string[];
   availability: string;
   vin: string;
+  equipmentGroups?: EquipmentGroup[];
+  description?: string;
 }
 
 export interface CarsResponse {

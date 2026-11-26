@@ -23,6 +23,8 @@ export const BODY_TYPE_LABELS: Record<string, string> = {
   coupe: "Купе",
   pickup: "Пикап",
   van: "Фургон",
+  flatbed_truck: "Коммерческий",
+  truck: "Грузовой",
 };
 
 export const TRANSMISSION_LABELS: Record<string, string> = {
@@ -30,6 +32,14 @@ export const TRANSMISSION_LABELS: Record<string, string> = {
   robotized: "Робот",
   variator: "Вариатор",
   manual: "Механика",
+};
+
+export const ENGINE_TYPE_LABELS: Record<string, string> = {
+  petrol: "Бензин (АИ-92 / АИ-95)",
+  gasoline: "Бензин (АИ-92 / АИ-95)",
+  diesel: "Дизель",
+  hybrid: "Гибрид",
+  electric: "Электро",
 };
 
 export const COLOR_LABELS: Record<string, string> = {
@@ -61,6 +71,11 @@ export function formatBodyType(bodyType: string): string {
 export function formatTransmission(transmission: string): string {
   if (!transmission) return "";
   return TRANSMISSION_LABELS[transmission.toLowerCase().trim()] ?? transmission;
+}
+
+export function formatEngineType(engineType: string): string {
+  if (!engineType) return "Бензин";
+  return ENGINE_TYPE_LABELS[engineType.toLowerCase().trim()] ?? engineType;
 }
 
 export function formatColor(color: string): string {

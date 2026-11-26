@@ -1,10 +1,5 @@
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
-import {
-  IconPriceMatch,
-  IconWinterTire,
-  IconDealerSeal,
-} from "./icons/AutoIcons";
+import { X, Tag, Snowflake, ShieldCheck } from "lucide-react";
 import LeadForm from "./LeadForm";
 
 interface FinalPriceModalProps {
@@ -44,28 +39,29 @@ export default function FinalPriceModal({ isOpen, onClose }: FinalPriceModalProp
         if (e.target === overlayRef.current) onClose();
       }}
     >
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative bg-white rounded-t-xl sm:rounded-lg w-full sm:max-w-md shadow-2xl overflow-hidden animate-slide-up sm:animate-fade-in max-h-[92vh] flex flex-col border border-zinc-200">
-        {/* Header: Refined automotive obsidian banner with orange accent line */}
-        <div className="bg-gradient-to-r from-zinc-950 via-[#131822] to-zinc-950 p-5 text-white relative border-b-2 border-orange-500">
+        {/* Clean Light-Theme Header */}
+        <div className="bg-zinc-50 p-5 text-zinc-900 relative border-b border-zinc-200">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 bg-white/10 hover:bg-white/20 rounded-md flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 bg-white hover:bg-zinc-100 border border-zinc-200 rounded-md flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors"
+            aria-label="Закрыть"
           >
             <X size={16} />
           </button>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-orange-500/15 border border-orange-500/40 rounded-lg flex items-center justify-center flex-shrink-0 text-orange-500">
-              <IconPriceMatch className="w-5 h-5 text-orange-500" />
+            <div className="w-10 h-10 bg-orange-50 border border-orange-200 rounded-lg flex items-center justify-center flex-shrink-0 text-orange-600">
+              <Tag className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-white font-bold text-lg leading-tight">
+              <h3 className="text-zinc-900 font-bold text-lg leading-tight">
                 Получить финальную цену
               </h3>
-              <p className="text-zinc-400 text-xs mt-0.5">
-                Расчёт за&nbsp;5&nbsp;минут с&nbsp;учётом всех выгод и&nbsp;акций
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Расчёт за 5 минут с учётом всех выгод и акций
               </p>
             </div>
           </div>
@@ -73,29 +69,31 @@ export default function FinalPriceModal({ isOpen, onClose }: FinalPriceModalProp
 
         {/* Content body */}
         <div className="p-5 overflow-y-auto">
-          {/* Key Advantages Badges */}
           <div className="space-y-2 mb-4 bg-zinc-50 border border-zinc-200/90 rounded-md p-3">
             <div className="flex items-start gap-2.5 text-xs text-zinc-800">
-              <IconDealerSeal className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Гарантия лучшей цены:</strong> есть расчёт от другого дилера? <span className="whitespace-nowrap">Сделаем цену выгоднее!</span>
+                <strong>Гарантия лучшей цены:</strong> есть расчёт от другого дилера? Сделаем цену выгоднее!
               </span>
             </div>
             <div className="flex items-start gap-2.5 text-xs text-zinc-800">
-              <IconWinterTire className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+              <Snowflake className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Сезонная программа:</strong> комплект зимней резины в&nbsp;подарок при&nbsp;бронировании
+                <strong>Сезонная программа:</strong> комплект зимней резины в подарок при бронировании
               </span>
             </div>
           </div>
 
           <p className="text-zinc-600 text-xs mb-4 leading-relaxed">
-            Укажите телефон&nbsp;— специалист отдела продаж рассчитает персональную стоимость автомобиля с&nbsp;максимальной выгодой:
+            Укажите телефон — специалист отдела продаж рассчитает персональную стоимость автомобиля с максимальной выгодой:
           </p>
 
           <LeadForm
             formType="hero_final_price"
             submitLabel="Зафиксировать финальную цену"
+            extraFields={{
+              "Предложение": "Фиксация финальной цены + зимняя резина при бронировании",
+            }}
             onSuccess={() => setTimeout(onClose, 3000)}
           />
         </div>

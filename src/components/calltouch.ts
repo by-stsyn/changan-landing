@@ -105,6 +105,22 @@ export function buildCalltouchParams({
   return new URLSearchParams(ctData);
 }
 
+export function getCalltouchSessionId(counterId: string = 'ydzahsx0'): string {
+  try {
+    if (typeof window !== 'undefined' && typeof window.ct === 'function') {
+      const result =
+        window.ct('calltracking_params', counterId) ||
+        window.ct('calltracking_params');
+      if (result?.sessionId && result.sessionId !== 'null' && result.sessionId !== 'undefined') {
+        return String(result.sessionId);
+      }
+    }
+  } catch (e) {
+    console.warn('Calltouch sessionId error:', e);
+  }
+  return '';
+}
+
 export const sendToCalltouch = async ({
   fio,
   phone,
@@ -129,15 +145,7 @@ export const sendToCalltouch = async ({
         ? `https://sale.pragmatika-changanauto.ru${window.location.pathname}${window.location.search}`
         : 'https://sale.pragmatika-changanauto.ru/';
 
-    let sessionId: string | null = null;
-    try {
-      if (typeof window !== 'undefined' && window.ct) {
-        const result = window.ct('calltracking_params', ct_counter_id);
-        sessionId = result?.sessionId || null;
-      }
-    } catch (e) {
-      console.warn('Calltouch sessionId error:', e);
-    }
+    const sessionId = getCalltouchSessionId(ct_counter_id) || null;
 
     const bodyParams = buildCalltouchParams({
       fio,

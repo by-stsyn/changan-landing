@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Phone, User, CheckCircle, Loader2 } from "lucide-react";
+import { Phone, User, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import PhoneInput from "./PhoneInput";
 import { isPhoneValid } from "../utils/phoneMask";
 import { submitApplication } from "../utils/submitLead";
@@ -10,6 +10,7 @@ interface LeadFormProps {
   dark?: boolean;
   carTitle?: string;
   carId?: string;
+  extraFields?: Record<string, string>;
   onSuccess?: () => void;
 }
 
@@ -19,6 +20,7 @@ export default function LeadForm({
   dark,
   carTitle,
   carId,
+  extraFields,
   onSuccess,
 }: LeadFormProps) {
   const [name, setName] = useState("");
@@ -31,10 +33,10 @@ export default function LeadForm({
 
   const phoneReady = isPhoneValid(phone);
 
-  const inputClass = `w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200 border ${
+  const inputClass = `w-full rounded-md px-3.5 py-2.5 text-sm outline-none transition-colors duration-150 border ${
     dark
-      ? "bg-white/10 border-white/20 text-white placeholder-gray-400 focus:border-orange-500 focus:bg-white/15"
-      : "bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:bg-white focus:shadow-sm"
+      ? "bg-zinc-950/80 border-white/15 text-white placeholder-zinc-500 focus:border-orange-500"
+      : "bg-white border-zinc-200/90 text-zinc-900 placeholder-zinc-400 focus:border-orange-500"
   }`;
 
   async function handleSubmit(e: FormEvent) {
@@ -55,6 +57,7 @@ export default function LeadForm({
         calltouchTags: ["changan_kupchino", formType, carId].filter(Boolean).join(","),
         carTitle: carTitle || "Не указан",
         carId: carId || "Не указан",
+        extraFields,
       });
 
       if (ok) {
@@ -72,13 +75,15 @@ export default function LeadForm({
 
   if (isSuccess) {
     return (
-      <div className="flex flex-col items-center justify-center py-6 gap-3 text-center">
-        <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center">
-          <CheckCircle size={28} className="text-green-500" />
+      <div className="flex flex-col items-center justify-center py-6 gap-2.5 text-center">
+        <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center text-emerald-600">
+          <CheckCircle2 className="w-6 h-6" />
         </div>
-        <div className={`font-bold text-lg ${dark ? "text-white" : "text-gray-900"}`}>Заявка принята!</div>
-        <div className={`text-sm ${dark ? "text-gray-400" : "text-gray-500"}`}>
-          Менеджер свяжется с вами в течение 5 минут
+        <div className={`font-bold text-base ${dark ? "text-white" : "text-zinc-900"}`}>
+          Заявка принята
+        </div>
+        <div className={`text-xs leading-relaxed max-w-xs ${dark ? "text-zinc-400" : "text-zinc-500"}`}>
+          Специалист отдела продаж свяжется с вами в течение 5 минут
         </div>
       </div>
     );
@@ -87,7 +92,7 @@ export default function LeadForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <div className="relative">
-        <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <User size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${dark ? "text-zinc-500" : "text-zinc-400"}`} />
         <input
           type="text"
           placeholder="Ваше имя"
@@ -97,7 +102,7 @@ export default function LeadForm({
         />
       </div>
       <div className="relative">
-        <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Phone size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${dark ? "text-zinc-500" : "text-zinc-400"}`} />
         <PhoneInput
           value={phone}
           onChange={setPhone}
@@ -106,7 +111,7 @@ export default function LeadForm({
         />
       </div>
 
-      <label className="flex items-start gap-2.5 cursor-pointer select-none">
+      <label className="flex items-start gap-2.5 cursor-pointer select-none pt-0.5">
         <input
           type="checkbox"
           checked={consent}
@@ -114,51 +119,54 @@ export default function LeadForm({
           className="sr-only"
         />
         <div
-          className={`mt-0.5 w-4 h-4 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all duration-150 cursor-pointer ${
+          className={`mt-0.5 w-3.5 h-3.5 rounded border flex items-center justify-center flex-shrink-0 transition-colors duration-150 cursor-pointer ${
             consent
-              ? "bg-orange-500 border-orange-500"
+              ? "bg-orange-600 border-orange-600 text-white"
               : dark
-              ? "border-gray-500 bg-transparent"
-              : "border-gray-300 bg-white"
+              ? "border-white/30 bg-zinc-900"
+              : "border-zinc-300 bg-white"
           }`}
         >
           {consent && (
-            <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <svg width="8" height="6" viewBox="0 0 10 8" fill="none">
               <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
         </div>
-        <span className={`text-xs leading-relaxed ${dark ? "text-gray-400" : "text-gray-500"}`}>
+        <span className={`text-[11px] leading-snug ${dark ? "text-zinc-400" : "text-zinc-500"}`}>
           Я даю согласие группе компаний «Прагматика» на{" "}
           <a
             href="/privacy-policy.pdf"
-            className={`underline hover:text-orange-500 transition-colors ${dark ? "text-gray-300" : "text-gray-600"}`}
+            className={`underline hover:text-orange-600 transition-colors ${dark ? "text-zinc-300" : "text-zinc-700"}`}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               window.dispatchEvent(new CustomEvent("open-privacy-modal"));
             }}
           >
-            обработку моих персональных данных
+            обработку персональных данных
           </a>
         </span>
       </label>
 
       {isError && (
-        <div className="text-red-400 text-xs px-1">Ошибка отправки. Попробуйте ещё раз.</div>
+        <div className="text-red-500 text-xs px-1">Ошибка отправки. Попробуйте ещё раз.</div>
       )}
       <button
         type="submit"
         disabled={isSubmitting || !phoneReady || !consent}
-        className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm"
+        className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-md transition-all duration-150 shadow-sm flex items-center justify-center gap-2 text-sm tracking-wide group"
       >
         {isSubmitting ? (
           <>
             <Loader2 size={16} className="animate-spin" />
-            Отправка...
+            <span>Отправка...</span>
           </>
         ) : (
-          submitLabel
+          <>
+            <span>{submitLabel}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </>
         )}
       </button>
     </form>

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import type { Car } from '../types/car';
+import type { Car, EquipmentGroup } from '../types/car';
 import {
   formatBodyType,
   formatTransmission,
   formatColor,
   formatEngineVolume,
+  formatEngineType,
 } from '../utils/format';
 
 interface UseCarsResult {
@@ -30,7 +31,11 @@ export function parseXmlToCars(xmlText: string): Car[] {
     const data: Record<string, string> = {};
     for (let i = 0; i < v.children.length; i++) {
       const child = v.children[i];
-      data[child.tagName.toLowerCase()] = child.textContent?.trim() || "";
+      const tag = child.tagName.toLowerCase();
+      // Do not flatten complex nested nodes like equipment or photos into simple strings
+      if (tag !== "equipment" && tag !== "photos") {
+        data[tag] = child.textContent?.trim() || "";
+      }
     }
 
     const photos: string[] = [];
@@ -41,6 +46,25 @@ export function parseXmlToCars(xmlText: string): Car[] {
     const pictureNodes = v.getElementsByTagName("picture");
     for (let i = 0; i < pictureNodes.length; i++) {
       if (pictureNodes[i].textContent) photos.push(pictureNodes[i].textContent!.trim());
+    }
+
+    // Parse structured <equipment><group name="..."><element>...</element></group></equipment>
+    const equipmentGroups: EquipmentGroup[] = [];
+    const equipmentNode = v.querySelector("equipment");
+    if (equipmentNode) {
+      const groupNodes = equipmentNode.querySelectorAll("group");
+      groupNodes.forEach((g) => {
+        const groupName = g.getAttribute("name")?.trim() || "Оснащение";
+        const items: string[] = [];
+        const elementNodes = g.querySelectorAll("element");
+        elementNodes.forEach((el) => {
+          const val = el.textContent?.trim();
+          if (val) items.push(val);
+        });
+        if (items.length > 0) {
+          equipmentGroups.push({ name: groupName, items });
+        }
+      });
     }
 
     const rawBrand = data["brand"] || data["mark"] || data["make"] || "Unknown";
@@ -57,12 +81,20 @@ export function parseXmlToCars(xmlText: string): Car[] {
       ? Math.max(price - totalDiscount, 0)
       : (rawPriceWithDiscount > 0 ? rawPriceWithDiscount : Math.max(price - totalDiscount, 0));
 
+    // Extract power from <enginePower> or fallback to modification string "(181 л.с.)"
+    let enginePower = data["enginepower"] || "";
+    if (!enginePower && data["modification"]) {
+      const match = data["modification"].match(/\((\d+)\s*л\.с\.\)/i);
+      if (match) enginePower = match[1];
+    }
+
     const car: Car = {
       id: data["vin"] || data["id"] || Math.random().toString(),
       dealer: data["dealer"] || "Changan Центр Прагматика",
       vin: data["vin"] || "",
       brand: rawBrand,
       model: rawModel,
+      generation: data["generation"] || "",
       modification: data["modification"] || "",
       year: data["year"] || "",
       price,
@@ -73,13 +105,19 @@ export function parseXmlToCars(xmlText: string): Car[] {
       totalDiscount,
       photos,
       bodyType: formatBodyType(data["bodytype"] || data["bodyconfiguration"] || ""),
+      bodyConfiguration: formatBodyType(data["bodyconfiguration"] || data["bodytype"] || ""),
+      doors: data["bodydoorcount"] || "",
       color: formatColor(data["bodycolor"] || ""),
       drive: data["drivetype"] || data["drive"] || "",
       transmission: formatTransmission(data["gearboxtype"] || data["gearbox"] || ""),
       engineVolume: formatEngineVolume(data["enginevolume"] || ""),
+      enginePower: enginePower ? `${enginePower} л.с.` : "",
+      engineType: formatEngineType(data["enginetype"] || "petrol"),
       mileage: parseInt(data["mileage"], 10) || 0,
-      complectation: data["complectation"] || data["equipment"] || "",
+      complectation: data["complectation"] || "",
       availability: data["availability"] || "available",
+      equipmentGroups,
+      description: data["description"] || "",
     };
 
     const brandCheck = car.brand.toLowerCase();
