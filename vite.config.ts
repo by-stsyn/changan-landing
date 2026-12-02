@@ -124,14 +124,22 @@ function xmlFeedProxyPlugin(): Plugin {
       const isProd = dnmEnv === 'prod' && Boolean(process.env.DNM_PROD_TOKEN);
       const baseUrl = isProd ? 'https://changan.autocrm.ru' : 'https://changan-test.autocrm.ru';
       const token = isProd
-        ? process.env.DNM_PROD_TOKEN!
-        : 'PnUhKwO2sGMlmc6Jj4zrlmRFZGmkdbZ0tBs-njqTj1dfQu_xiSF4J-pl_DGdUpsxCZ9KqFOTgQeEg0OQIwgrYE_CyA8tMXuwpYEeEBNolpD6H5y-SCAxt3pIUXfbUcDK';
+        ? process.env.DNM_PROD_TOKEN || ''
+        : process.env.DNM_TEST_TOKEN || '';
       const requestTypeId = isProd ? 226 : 64;
       const sourceId = isProd ? 4920 : 4846;
 
       if (req.method === 'GET') {
         res.statusCode = 200;
-        res.end(JSON.stringify({ ok: true, env: dnmEnv, dealer: 'EURUS06308' }));
+        res.end(
+          JSON.stringify({
+            ok: true,
+            env: isProd ? 'prod' : 'test',
+            dealer: 'EURUS06308',
+            request_type_id: requestTypeId,
+            source_id: sourceId,
+          })
+        );
         return;
       }
 

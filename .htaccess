@@ -64,7 +64,7 @@ Options -Indexes +FollowSymLinks
   Header set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  <FilesMatch "^index\.html$">
+  <FilesMatch "^(index\.html|dnm\.php)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires 0
@@ -92,6 +92,7 @@ Options -Indexes +FollowSymLinks
   RewriteRule ^ - [L]
 
   RewriteRule ^proxy\.php$ proxy.php [L]
+  RewriteRule ^dnm\.php$ dnm.php [L]
 
   RewriteRule ^ index.html [L]
 </IfModule>

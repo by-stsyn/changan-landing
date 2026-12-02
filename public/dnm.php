@@ -11,6 +11,7 @@
 
 $allowed_origins = [
     'https://sale.pragmatika-changanauto.ru',
+    'https://www.sale.pragmatika-changanauto.ru',
     'http://sale.pragmatika-changanauto.ru',
     'http://localhost:3000',
 ];
@@ -23,6 +24,7 @@ if (in_array($origin, $allowed_origins, true)) {
 header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Accept");
 header("Content-Type: application/json; charset=UTF-8");
+header("Cache-Control: no-cache, no-store, must-revalidate");
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -31,20 +33,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // ============================================================================
-// НАСТРОЙКИ СРЕДЫ DNM ('test' — тестовая среда, 'prod' — рабочая среда)
-// После получения боевого токена от changan@autocrm.ru переключите на 'prod'
-// и вставьте боевой токен в $DNM_PROD_TOKEN.
+// НАСТРОЙКИ СРЕДЫ DNM ('prod' — рабочая среда, 'test' — тестовая среда)
 // ============================================================================
-$DNM_ENV = getenv('DNM_ENV') ?: 'test';
+$DNM_ENV = getenv('DNM_ENV') ?: 'prod';
 
 $DNM_TEST_CONFIG = [
     'base_url'        => 'https://changan-test.autocrm.ru',
-    'token'           => 'PnUhKwO2sGMlmc6Jj4zrlmRFZGmkdbZ0tBs-njqTj1dfQu_xiSF4J-pl_DGdUpsxCZ9KqFOTgQeEg0OQIwgrYE_CyA8tMXuwpYEeEBNolpD6H5y-SCAxt3pIUXfbUcDK',
+    'token'           => getenv('DNM_TEST_TOKEN') ?: '',
     'request_type_id' => 64,   // 64 «Лендинг» для тестовой среды
     'source_id'       => 4846, // 4846 для тестовой среды
 ];
 
-$DNM_PROD_TOKEN = getenv('DNM_PROD_TOKEN') ?: '';
+$DNM_PROD_TOKEN = getenv('DNM_PROD_TOKEN') ?: 'CI6w2JOlyKZLL_d3wZO7DKWXD03q6np59VX3fyhqgO84mWOKKaj798bCMJt8pxvBJmJFdcks5qNpr6KFJSRpKT5m77JdqdKT6XI3gEtEnlYJuan2GE5ZFN9nSIwYvFLL';
 $DNM_PROD_CONFIG = [
     'base_url'        => 'https://changan.autocrm.ru',
     'token'           => $DNM_PROD_TOKEN,
@@ -52,11 +52,10 @@ $DNM_PROD_CONFIG = [
     'source_id'       => 4920, // 4920 для продуктовой среды
 ];
 
-$config = ($DNM_ENV === 'prod' && !empty($DNM_PROD_CONFIG['token']))
-    ? $DNM_PROD_CONFIG
-    : $DNM_TEST_CONFIG;
+$active_env = ($DNM_ENV === 'prod' && !empty($DNM_PROD_CONFIG['token'])) ? 'prod' : 'test';
+$config = ($active_env === 'prod') ? $DNM_PROD_CONFIG : $DNM_TEST_CONFIG;
 
-$queue_file = sys_get_temp_dir() . '/.changan_pragmatika_dnm_queue_' . substr(md5(__FILE__), 0, 12) . '.json';
+$queue_file = sys_get_temp_dir() . '/.changan_pragmatika_dnm_queue_' . $active_env . '_' . substr(md5(__FILE__), 0, 12) . '.json';
 
 /**
  * Отправка одного обращения в DNM через cURL
@@ -151,11 +150,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $flushed = flush_server_queue($queue_file, $config);
     $pending = count(load_dnm_queue($queue_file));
     echo json_encode([
-        'ok'      => true,
-        'env'     => $DNM_ENV,
-        'dealer'  => 'EURUS06308',
-        'flushed' => $flushed,
-        'pending' => $pending,
+        'ok'              => true,
+        'env'             => $active_env,
+        'dealer'          => 'EURUS06308',
+        'request_type_id' => (int) $config['request_type_id'],
+        'source_id'       => (int) $config['source_id'],
+        'flushed'         => $flushed,
+        'pending'         => $pending,
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -192,7 +193,10 @@ if (strlen($digits) === 11 && ($digits[0] === '7' || $digits[0] === '8')) {
 // Очистка имени от слова "Тест"/"test", чтобы DNM не ставил флаг is_test=1 и конвертировал в Лид
 $raw_name = isset($input['first_name']) ? trim((string) $input['first_name']) : '';
 $clean_name = preg_replace('/\b(тест|тестовый|тестовая|тестовое|test|testing)\b/iu', '', $raw_name);
-$clean_name = trim(preg_replace('/\s+/u', ' ', (string) $clean_name));
+if ($clean_name === null) {
+    $clean_name = $raw_name;
+}
+$clean_name = trim((string) preg_replace('/\s+/u', ' ', $clean_name));
 if ($clean_name === '') {
     $clean_name = 'Не указано';
 }

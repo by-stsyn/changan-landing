@@ -85,8 +85,8 @@ Options -Indexes +FollowSymLinks
   Header always set X-Frame-Options "SAMEORIGIN"
   # Реферер
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  # Не кэшировать index.html жестко
-  <FilesMatch "^index\.html$">
+  # Не кэшировать index.html и dnm.php
+  <FilesMatch "^(index\.html|dnm\.php)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires 0
