@@ -127,7 +127,7 @@ function xmlFeedProxyPlugin(): Plugin {
         ? process.env.DNM_PROD_TOKEN || ''
         : process.env.DNM_TEST_TOKEN || '';
       const requestTypeId = isProd ? 226 : 64;
-      const sourceId = isProd ? 4920 : 4846;
+      const sourceId = isProd ? 4918 : 4846;
 
       if (req.method === 'GET') {
         res.statusCode = 200;
@@ -205,7 +205,7 @@ function xmlFeedProxyPlugin(): Plugin {
                   id: data.id ?? null,
                   status: data.status ?? 0,
                   is_test: data.is_test ?? 0,
-                  dealer_id: data.dealer_id ?? 454,
+                  dealer_id: data.dealer_id ?? (isProd ? 456 : 454),
                 })
               );
               return;

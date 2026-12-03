@@ -44,12 +44,12 @@ $DNM_TEST_CONFIG = [
     'source_id'       => 4846, // 4846 для тестовой среды
 ];
 
-$DNM_PROD_TOKEN = getenv('DNM_PROD_TOKEN') ?: 'CI6w2JOlyKZLL_d3wZO7DKWXD03q6np59VX3fyhqgO84mWOKKaj798bCMJt8pxvBJmJFdcks5qNpr6KFJSRpKT5m77JdqdKT6XI3gEtEnlYJuan2GE5ZFN9nSIwYvFLL';
+$DNM_PROD_TOKEN = getenv('DNM_PROD_TOKEN') ?: '-RbNMByvl2sJpRPpWM-NqyamNL2FDdcskm1NzF7SMxYAEWSOz8Lv8woVzYRwmI7Fj1mvra4kkBF5EosKOAU8b3bC-OdXfLqlqMFSyKq51xcEEw6TB-jZHfrrfYR2nSB5';
 $DNM_PROD_CONFIG = [
     'base_url'        => 'https://changan.autocrm.ru',
     'token'           => $DNM_PROD_TOKEN,
-    'request_type_id' => 226,  // 226 «Лендинг» для продуктовой среды
-    'source_id'       => 4920, // 4920 для продуктовой среды
+    'request_type_id' => 226,  // 226 «Лендинг (дилер)» для продуктовой среды
+    'source_id'       => 4918, // 4918 «https://sale.pragmatika-changanauto.ru/» для продуктовой среды
 ];
 
 $active_env = ($DNM_ENV === 'prod' && !empty($DNM_PROD_CONFIG['token'])) ? 'prod' : 'test';
@@ -250,7 +250,7 @@ if ($result['ok']) {
         'id'        => $result['data']['id'] ?? null,
         'status'    => $result['data']['status'] ?? 0,
         'is_test'   => $result['data']['is_test'] ?? 0,
-        'dealer_id' => $result['data']['dealer_id'] ?? 454,
+        'dealer_id' => $result['data']['dealer_id'] ?? 456,
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }

@@ -105,7 +105,7 @@ test("deployment configuration, Calltouch/Web3Forms lead pipeline, and Yandex Ma
   assert.match(dnmPhpContent, /\$DNM_ENV\s*=\s*getenv\('DNM_ENV'\)\s*\?:\s*'prod'/);
   assert.match(dnmPhpContent, /https:\/\/changan\.autocrm\.ru/);
   assert.match(dnmPhpContent, /'request_type_id'\s*=>\s*226/);
-  assert.match(dnmPhpContent, /'source_id'\s*=>\s*4920/);
+  assert.match(dnmPhpContent, /'source_id'\s*=>\s*4918/);
   assert.match(dnmPhpContent, /'dealer_code'\s*=>\s*'EURUS06308'/);
   assert.match(dnmPhpContent, /CURLOPT_SSL_VERIFYPEER,\s*true/);
   assert.match(htaccessPublic, /dnm\.php/i);
