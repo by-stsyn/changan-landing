@@ -207,15 +207,34 @@ export default function CarCard({ car, onBook }: CarCardProps) {
         )}
 
         <div className="mt-auto pt-1">
-          <div className="flex items-end justify-between mb-3.5">
-            <div>
-              {hasAnyDiscount ? (
-                <>
-                  <div className="text-zinc-400 text-xs line-through leading-none mb-1 tabular-nums">
-                    {formatPrice(bPrice)}
-                  </div>
+          <div className="mb-3.5">
+            <div className="flex items-end justify-between">
+              <div>
+                {hasAnyDiscount ? (
+                  <>
+                    <div className="text-zinc-400 text-xs line-through leading-none mb-1 tabular-nums">
+                      {formatPrice(bPrice)}
+                    </div>
+                    <div className="text-2xl font-bold text-zinc-900 leading-none tracking-tight tabular-nums">
+                      <RollingNumber value={finalPrice} />
+                      <a
+                        href="/#price-disclaimer"
+                        className="text-orange-500 text-xs font-bold align-super ml-0.5 hover:text-orange-600 transition-colors"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document.getElementById("price-disclaimer")?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                      >
+                        *
+                      </a>
+                    </div>
+                    <div className="text-emerald-600 text-xs font-semibold mt-1 tabular-nums">
+                      <RollingNumber value={selectedDiscount} prefix="Выгода −" />
+                    </div>
+                  </>
+                ) : (
                   <div className="text-2xl font-bold text-zinc-900 leading-none tracking-tight tabular-nums">
-                    <RollingNumber value={finalPrice} />
+                    <RollingNumber value={bPrice} />
                     <a
                       href="/#price-disclaimer"
                       className="text-orange-500 text-xs font-bold align-super ml-0.5 hover:text-orange-600 transition-colors"
@@ -224,29 +243,15 @@ export default function CarCard({ car, onBook }: CarCardProps) {
                         document.getElementById("price-disclaimer")?.scrollIntoView({ behavior: "smooth" });
                       }}
                     >
-                      1
+                      *
                     </a>
                   </div>
-                  <div className="text-emerald-600 text-xs font-semibold mt-1 tabular-nums">
-                    <RollingNumber value={selectedDiscount} prefix="Выгода −" />
-                  </div>
-                </>
-              ) : (
-                <div className="text-2xl font-bold text-zinc-900 leading-none tracking-tight tabular-nums">
-                  <RollingNumber value={bPrice} />
-                  <a
-                    href="/#price-disclaimer"
-                    className="text-orange-500 text-xs font-bold align-super ml-0.5 hover:text-orange-600 transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById("price-disclaimer")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                  >
-                    1
-                  </a>
-                </div>
-              )}
+                )}
+              </div>
             </div>
+            <p className="text-[11px] leading-snug text-zinc-400 mt-1.5">
+              *стоимость указана без учета дополнительного оборудования с учетом всех выгод
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-2">

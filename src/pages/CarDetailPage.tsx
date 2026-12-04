@@ -1202,7 +1202,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                                 ?.scrollIntoView({ behavior: "smooth" });
                             }}
                           >
-                            1
+                            *
                           </a>
                         </div>
                         <div className="text-zinc-400 text-sm line-through tabular-nums">
@@ -1240,7 +1240,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                               ?.scrollIntoView({ behavior: "smooth" });
                           }}
                         >
-                          1
+                          *
                         </a>
                       </div>
                       <div className="text-xs text-zinc-500 mt-1 tabular-nums">
@@ -1248,6 +1248,9 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                       </div>
                     </>
                   )}
+                  <p className="text-[11px] leading-snug text-zinc-400 mt-2">
+                    *стоимость указана без учета дополнительного оборудования с учетом всех выгод
+                  </p>
                 </div>
 
                 {/* Interactive Discount Switches */}
@@ -1415,14 +1418,20 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                             {[sim.modification, sim.color].filter(Boolean).join(" · ")}
                           </div>
                         </div>
-                        <div className="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between">
-                          <div className="font-bold text-zinc-900 text-lg tabular-nums">
-                            от {formatPrice(simPrice)}
+                        <div className="mt-3 pt-3 border-t border-zinc-100">
+                          <div className="flex items-center justify-between">
+                            <div className="font-bold text-zinc-900 text-lg tabular-nums">
+                              от {formatPrice(simPrice)}
+                              <span className="text-orange-500 text-xs font-bold align-super ml-0.5">*</span>
+                            </div>
+                            <span className="text-xs font-semibold text-orange-600 flex items-center gap-1">
+                              <span>Смотреть</span>
+                              <ArrowRight size={13} />
+                            </span>
                           </div>
-                          <span className="text-xs font-semibold text-orange-600 flex items-center gap-1">
-                            <span>Смотреть</span>
-                            <ArrowRight size={13} />
-                          </span>
+                          <p className="text-[11px] leading-snug text-zinc-400 mt-1.5">
+                            *стоимость указана без учета дополнительного оборудования с учетом всех выгод
+                          </p>
                         </div>
                       </div>
                     </div>

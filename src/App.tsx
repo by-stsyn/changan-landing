@@ -11,7 +11,6 @@ import TradeIn from "./components/TradeIn";
 import FinalCTA from "./components/FinalCTA";
 import BookingModal from "./components/BookingModal";
 import FinalPriceModal from "./components/FinalPriceModal";
-import ExitIntent from "./components/ExitIntent";
 import StickyButton from "./components/StickyButton";
 import SocialProof from "./components/SocialProof";
 import Footer from "./components/Footer";
@@ -79,7 +78,6 @@ export default function App() {
 
       <BookingModal car={bookingCar} isOpen={bookingOpen} onClose={closeBooking} />
       <FinalPriceModal isOpen={finalPriceOpen} onClose={closeFinalPrice} />
-      <ExitIntent />
       <StickyButton onClick={scrollToFinalCTA} />
       <SocialProof />
     </div>

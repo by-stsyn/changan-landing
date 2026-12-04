@@ -90,9 +90,15 @@ export default function BookingModal({ car, isOpen, onClose }: BookingModalProps
                   </div>
                 )}
                 {price > 0 && (
-                  <div className="text-zinc-900 text-sm font-bold tabular-nums mt-0.5">
-                    от {formatPrice(price)}
-                  </div>
+                  <>
+                    <div className="text-zinc-900 text-sm font-bold tabular-nums mt-0.5">
+                      от {formatPrice(price)}
+                      <span className="text-orange-500 text-xs font-bold align-super ml-0.5">*</span>
+                    </div>
+                    <p className="text-[10px] leading-snug text-zinc-400 mt-0.5">
+                      *стоимость указана без учета дополнительного оборудования с учетом всех выгод
+                    </p>
+                  </>
                 )}
               </div>
             </div>
