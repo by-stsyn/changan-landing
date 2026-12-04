@@ -1,4 +1,4 @@
-import { sendToCalltouch, getStoredUtmParams, persistUtmParams } from "../components/calltouch";
+import { getStoredUtmParams, persistUtmParams } from "../components/calltouch";
 import { sendToDnm } from "./dnm";
 
 export interface SubmitApplicationParams {
@@ -6,9 +6,9 @@ export interface SubmitApplicationParams {
   phone: string;
   formType: string;
   subject: string;
-  calltouchSubject: string;
-  calltouchComment: string;
-  calltouchTags: string;
+  calltouchSubject?: string;
+  calltouchComment?: string;
+  calltouchTags?: string;
   carTitle?: string;
   carId?: string;
   extraFields?: Record<string, string>;
@@ -20,9 +20,6 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     phone,
     formType,
     subject,
-    calltouchSubject,
-    calltouchComment,
-    calltouchTags,
     carTitle = "",
     carId = "",
     extraFields = {},
@@ -50,24 +47,13 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     // ignore storage errors
   }
 
-  const extraLines = Object.entries(extraFields)
-    .filter(([, val]) => val && String(val).trim() !== "")
-    .map(([key, val]) => `${key}: ${String(val).trim()}`);
+  // Note: Direct website -> Calltouch API submission is intentionally disabled.
+  // Per Changan DNM requirements, DNM itself triggers the Calltouch callback and
+  // attaches the call recording to the lead; sending directly from the site would
+  // cause duplicate callbacks. Calltouch tracking script in index.html stays active
+  // only for calltracking/sessionId attribution.
 
-  const enrichedCalltouchComment = [calltouchComment, ...extraLines]
-    .filter(Boolean)
-    .join("\n");
-
-  // 1. Calltouch submission
-  const calltouchPromise = sendToCalltouch({
-    fio: name || "Не указано",
-    phone,
-    subject: calltouchSubject,
-    comment: enrichedCalltouchComment,
-    tags: calltouchTags,
-  });
-
-  // 2. Web3Forms submission
+  // 1. Web3Forms email notification backup
   const web3FormsPromise = (async (): Promise<boolean> => {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -100,7 +86,7 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     }
   })();
 
-  // 3. Changan DNM Portal submission (via /dnm.php proxy + retry queue)
+  // 2. Changan DNM Portal submission (via /dnm.php proxy + retry queue)
   const dnmPromise = sendToDnm({
     name,
     phone,
@@ -112,13 +98,12 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     pageUrl,
   });
 
-  const [ctResult, w3Result, dnmResult] = await Promise.all([
-    calltouchPromise,
+  const [w3Result, dnmResult] = await Promise.all([
     web3FormsPromise,
     dnmPromise,
   ]);
 
-  const delivered = ctResult || w3Result || dnmResult;
+  const delivered = dnmResult || w3Result;
 
   if (delivered) {
     if (typeof window !== "undefined" && window.ym) {

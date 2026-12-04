@@ -92,9 +92,9 @@ test("deployment configuration, Calltouch/Web3Forms lead pipeline, and Yandex Ma
   assert.match(contactsContent, /yandexMapDisablePoiInteractivity:\s*true/);
   assert.doesNotMatch(contactsContent, /<iframe/i);
 
-  // Verify submitLead.ts has Calltouch + Web3Forms + DNM + Metrika and zero Supabase references
+  // Verify submitLead.ts sends to DNM + Web3Forms + Metrika, with direct Calltouch form submission disabled (DNM triggers Calltouch callback)
   const submitLeadContent = fs.readFileSync(path.resolve(process.cwd(), "src/utils/submitLead.ts"), "utf-8");
-  assert.match(submitLeadContent, /sendToCalltouch/);
+  assert.doesNotMatch(submitLeadContent, /sendToCalltouch/);
   assert.match(submitLeadContent, /sendToDnm/);
   assert.match(submitLeadContent, /api\.web3forms\.com\/submit/);
   assert.match(submitLeadContent, /reachGoal",\s*"forma"/);
