@@ -75,7 +75,7 @@ export default function CarCard({ car, onBook }: CarCardProps) {
     <div className="bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 shadow-xs hover:shadow-lg hover:shadow-zinc-900/5 transition-all duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col group">
       <div className="relative">
         <PhotoSlider photos={car.photos} alt={title} />
-        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/80 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-2xs">
+        <div className="absolute top-3 left-3 z-[2] pointer-events-none bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/80 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-2xs">
           В наличии с ЭПТС
         </div>
         {(car.vin || car.id) && (
@@ -85,7 +85,7 @@ export default function CarCard({ car, onBook }: CarCardProps) {
               window.history.pushState({}, "", `/car/${encodeURIComponent(carId)}`);
               window.dispatchEvent(new PopStateEvent("popstate"));
             }}
-            className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-zinc-900 border border-zinc-200/90 text-xs font-semibold px-2.5 py-1.5 rounded-md flex items-center gap-1.5 transition-colors backdrop-blur-md cursor-pointer shadow-xs"
+            className="absolute bottom-3 right-3 z-[2] bg-white/95 hover:bg-white text-zinc-900 border border-zinc-200/90 text-xs font-semibold px-2.5 py-1.5 rounded-md flex items-center gap-1.5 transition-colors backdrop-blur-md cursor-pointer shadow-xs"
             aria-label="Подробнее об автомобиле"
           >
             <ExternalLink size={12} className="text-orange-600" />

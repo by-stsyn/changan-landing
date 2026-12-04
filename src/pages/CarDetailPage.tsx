@@ -29,6 +29,7 @@ import {
   Sparkles,
   Layers,
   Navigation,
+  Maximize2,
 } from "lucide-react";
 import { Car, EquipmentGroup } from "../types/car";
 import { formatPrice, formatDrive, getCarTitle } from "../utils/format";
@@ -36,6 +37,7 @@ import Footer from "../components/Footer";
 import { YandexMapEmbed } from "../components/FinalCTA";
 import PhoneInput from "../components/PhoneInput";
 import RollingNumber from "../components/RollingNumber";
+import PhotoLightbox from "../components/PhotoLightbox";
 import { isPhoneValid } from "../utils/phoneMask";
 import { submitApplication } from "../utils/submitLead";
 
@@ -177,93 +179,134 @@ function ConsentCheckbox({
 function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) {
   const list = Array.isArray(photos) && photos.length > 0 ? photos : ["/main.jpg"];
   const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
     setActiveIndex(0);
   }, [photos]);
 
-  const handlePrev = () => {
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setActiveIndex((prev) => (prev === 0 ? list.length - 1 : prev - 1));
   };
 
-  const handleNext = () => {
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
     setActiveIndex((prev) => (prev === list.length - 1 ? 0 : prev + 1));
   };
 
-  return (
-    <div className="bg-white rounded-lg border border-zinc-200/90 overflow-hidden shadow-xs">
-      {/* Main Image Stage */}
-      <div className="relative aspect-[16/10] sm:aspect-[16/9] bg-zinc-100 overflow-hidden group">
-        <img
-          src={list[activeIndex] || "/main.jpg"}
-          alt={`${alt} — фото ${activeIndex + 1}`}
-          className="w-full h-full object-cover transition-all duration-300"
-          referrerPolicy="no-referrer"
-        />
+  const activeUrl = list[activeIndex] || "/main.jpg";
 
-        {/* Top badges on gallery */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-          <div className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/90 text-xs font-semibold px-3 py-1.5 rounded-md shadow-xs">
-            <ShieldCheck size={14} className="text-orange-600 shrink-0" />
-            <span>В наличии с ЭПТС</span>
+  return (
+    <>
+      <div className="bg-white rounded-lg border border-zinc-200/90 overflow-hidden shadow-xs">
+        {/* Main Image Stage: 4:3 with full uncropped photo over subtle ambient backdrop */}
+        <div
+          onClick={() => setLightboxOpen(true)}
+          className="relative aspect-[4/3] bg-zinc-100 overflow-hidden group cursor-zoom-in"
+        >
+          <img
+            src={activeUrl}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none select-none"
+          />
+
+          <img
+            src={activeUrl}
+            alt={`${alt} — фото ${activeIndex + 1}`}
+            className="relative z-[1] w-full h-full object-contain transition-all duration-300"
+            referrerPolicy="no-referrer"
+          />
+
+          {/* Top badges on gallery */}
+          <div className="absolute top-3 left-3 right-3 z-[2] flex items-center justify-between gap-2 pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/90 text-xs font-semibold px-3 py-1.5 rounded-md shadow-xs">
+              <ShieldCheck size={14} className="text-orange-600 shrink-0" />
+              <span>В наличии с ЭПТС</span>
+            </div>
+            <div className="flex items-center gap-2 pointer-events-auto">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxOpen(true);
+                }}
+                aria-label="Открыть фото на весь экран"
+                className="inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-zinc-900 border border-zinc-200/90 text-xs font-semibold px-2.5 py-1.5 rounded-md shadow-xs transition-colors cursor-pointer"
+              >
+                <Maximize2 size={13} className="text-orange-600" />
+                <span className="hidden sm:inline">Увеличить</span>
+              </button>
+              <div className="bg-zinc-900/80 backdrop-blur-md text-white text-xs font-mono font-semibold px-2.5 py-1.5 rounded-md tabular-nums">
+                {activeIndex + 1} / {list.length}
+              </div>
+            </div>
           </div>
-          <div className="bg-zinc-900/80 backdrop-blur-md text-white text-xs font-mono font-semibold px-2.5 py-1 rounded-md tabular-nums">
-            {activeIndex + 1} / {list.length}
-          </div>
+
+          {/* Navigation Arrows */}
+          {list.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Предыдущее фото"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-[2] w-10 h-10 bg-white/90 hover:bg-white text-zinc-900 border border-zinc-200 rounded-full flex items-center justify-center shadow-md transition-all cursor-pointer"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Следующее фото"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-[2] w-10 h-10 bg-white/90 hover:bg-white text-zinc-900 border border-zinc-200 rounded-full flex items-center justify-center shadow-md transition-all cursor-pointer"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </>
+          )}
         </div>
 
-        {/* Navigation Arrows */}
+        {/* Thumbnail Strip */}
         {list.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Предыдущее фото"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-zinc-900 border border-zinc-200 rounded-full flex items-center justify-center shadow-md transition-all cursor-pointer"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Следующее фото"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-zinc-900 border border-zinc-200 rounded-full flex items-center justify-center shadow-md transition-all cursor-pointer"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </>
+          <div className="p-3 bg-zinc-50/80 border-t border-zinc-200/80">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+              {list.map((url, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Показать фото ${idx + 1}`}
+                  className={`relative w-16 h-12 sm:w-20 sm:h-14 rounded-md overflow-hidden flex-shrink-0 border-2 transition-all cursor-pointer bg-zinc-200/70 ${
+                    idx === activeIndex
+                      ? "border-orange-600 ring-2 ring-orange-500/20 opacity-100"
+                      : "border-transparent opacity-65 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={url}
+                    alt={`${alt} миниатюра ${idx + 1}`}
+                    className="w-full h-full object-contain"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 
-      {/* Thumbnail Strip */}
-      {list.length > 1 && (
-        <div className="p-3 bg-zinc-50/80 border-t border-zinc-200/80">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
-            {list.slice(0, 16).map((url, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Показать фото ${idx + 1}`}
-                className={`relative w-16 h-12 sm:w-20 sm:h-14 rounded-md overflow-hidden flex-shrink-0 border-2 transition-all cursor-pointer ${
-                  idx === activeIndex
-                    ? "border-orange-600 ring-2 ring-orange-500/20 opacity-100"
-                    : "border-transparent opacity-65 hover:opacity-100"
-                }`}
-              >
-                <img
-                  src={url}
-                  alt={`${alt} миниатюра ${idx + 1}`}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+      <PhotoLightbox
+        photos={list}
+        initialIndex={activeIndex}
+        isOpen={lightboxOpen}
+        alt={alt}
+        onClose={() => setLightboxOpen(false)}
+        onIndexChange={setActiveIndex}
+      />
+    </>
   );
 }
 
@@ -1392,15 +1435,22 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                       }}
                       className="bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col"
                     >
-                      <div className="aspect-[16/10] bg-zinc-100 overflow-hidden relative">
+                      <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
+                        <img
+                          src={sim.photos[0] || "/main.jpg"}
+                          alt=""
+                          aria-hidden="true"
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35 pointer-events-none select-none"
+                        />
                         <img
                           src={sim.photos[0] || "/main.jpg"}
                           alt={simTitle}
-                          className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                          className="relative z-[1] w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                           loading="lazy"
                           referrerPolicy="no-referrer"
                         />
-                        <div className="absolute top-2.5 left-2.5 bg-white/95 text-zinc-900 text-[11px] font-semibold px-2 py-0.5 rounded border border-zinc-200">
+                        <div className="absolute top-2.5 left-2.5 z-[2] bg-white/95 text-zinc-900 text-[11px] font-semibold px-2 py-0.5 rounded border border-zinc-200">
                           В наличии с ЭПТС
                         </div>
                       </div>
