@@ -197,10 +197,10 @@ export default function PhotoLightbox({
       {/* Bottom Thumbnail Strip */}
       {list.length > 1 && (
         <div
-          className="px-4 sm:px-6 py-3 border-t border-white/10 bg-black/40 shrink-0"
+          className="px-4 sm:px-6 py-3 border-t border-white/10 bg-black/40 shrink-0 overflow-x-auto"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-0.5">
+          <div className="flex items-center gap-2 pb-0.5 w-max mx-auto">
             {list.map((url, i) => (
               <button
                 key={i}

@@ -199,11 +199,11 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-zinc-200/90 overflow-hidden shadow-xs">
+      <div className="w-full max-w-full bg-white rounded-lg border border-zinc-200/90 overflow-hidden shadow-xs">
         {/* Main Image Stage: 4:3 with full uncropped photo over subtle ambient backdrop */}
         <div
           onClick={() => setLightboxOpen(true)}
-          className="relative aspect-[4/3] bg-zinc-100 overflow-hidden group cursor-zoom-in"
+          className="relative w-full aspect-[4/3] bg-zinc-100 overflow-hidden group cursor-zoom-in"
         >
           <img
             src={activeUrl}
@@ -216,7 +216,7 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
           <img
             src={activeUrl}
             alt={`${alt} — фото ${activeIndex + 1}`}
-            className="relative z-[1] w-full h-full object-contain transition-all duration-300"
+            className="absolute inset-0 z-[1] w-full h-full object-contain transition-all duration-300"
             referrerPolicy="no-referrer"
           />
 
@@ -270,8 +270,8 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
 
         {/* Thumbnail Strip */}
         {list.length > 1 && (
-          <div className="p-3 bg-zinc-50/80 border-t border-zinc-200/80">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+          <div className="w-full max-w-full p-3 bg-zinc-50/80 border-t border-zinc-200/80 overflow-hidden">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin max-w-full">
               {list.map((url, idx) => (
                 <button
                   key={idx}
@@ -865,17 +865,18 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
       {/* Official Branded Changan OEM Dealership Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-[72px] gap-4">
-            <div className="flex items-center gap-3.5 min-w-0 shrink-0">
+          <div className="flex items-center justify-between h-14 sm:h-[72px] gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 shrink-0">
               <button
                 onClick={() => {
                   window.history.pushState({}, "", "/");
                   window.dispatchEvent(new PopStateEvent("popstate"));
                 }}
-                className="inline-flex items-center gap-1.5 text-zinc-900 hover:text-orange-600 border border-zinc-300 hover:border-zinc-900 px-3 py-1.5 rounded-none transition-colors text-xs font-bold uppercase tracking-wider shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 text-zinc-900 hover:text-orange-600 border border-zinc-300 hover:border-zinc-900 px-2 sm:px-3 py-1.5 rounded-none transition-colors text-[11px] sm:text-xs font-bold uppercase tracking-wider shrink-0 cursor-pointer"
               >
-                <ArrowLeft size={14} />
-                <span>В каталог</span>
+                <ArrowLeft size={13} />
+                <span className="hidden sm:inline">В каталог</span>
+                <span className="sm:hidden">Каталог</span>
               </button>
 
               <div className="hidden sm:block w-px h-6 bg-zinc-200 shrink-0" />
@@ -886,7 +887,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                   alt="Changan"
                   width={148}
                   height={24}
-                  className="h-5 w-[118px] sm:h-6 sm:w-[148px] object-contain object-left shrink-0"
+                  className="h-4 w-[90px] sm:h-6 sm:w-[148px] object-contain object-left shrink-0"
                 />
                 <div className="hidden xl:block leading-tight shrink-0">
                   <div className="text-zinc-950 font-bold text-[13px] tracking-tight leading-none whitespace-nowrap">
@@ -914,12 +915,12 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
             </div>
 
             {/* Clean Phone Contact */}
-            <div className="flex items-center gap-5 shrink-0">
+            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
               <a
                 href="tel:+78127608508"
                 className="group flex flex-col items-end text-right shrink-0"
               >
-                <span className="text-zinc-950 group-hover:text-orange-600 font-bold text-xs sm:text-base tracking-tight tabular-nums transition-colors whitespace-nowrap">
+                <span className="text-zinc-950 group-hover:text-orange-600 font-bold text-[11px] sm:text-base tracking-tight tabular-nums transition-colors whitespace-nowrap">
                   +7 (812) 760-85-08
                 </span>
                 <span className="hidden sm:block text-[10px] uppercase tracking-wider text-zinc-400 font-medium">
@@ -1040,9 +1041,9 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
           </div>
 
           {/* Main 12-Column Split Layout */}
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left 7 Columns: Gallery, Specs, Equipment, Privileges, Credit Calculator */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-6">
+            <div className="min-w-0 w-full lg:col-span-7 xl:col-span-8 space-y-6">
               {/* 1. Interactive Photo Gallery with Thumbnail Strip */}
               <InteractiveGallery photos={car.photos} alt={title} />
 
@@ -1222,7 +1223,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
             </div>
 
             {/* Right 5 Columns: Sticky Contiguous Purchase & Configuration Sidebar */}
-            <div className="lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-20">
+            <div className="min-w-0 w-full lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-20">
               {/* Price & Discount Configurator Card */}
               <div className="bg-white rounded-lg p-5 sm:p-6 border border-zinc-200/90 shadow-sm">
                 <div className="pb-4 mb-4 border-b border-zinc-100">
@@ -1435,7 +1436,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                       }}
                       className="bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col"
                     >
-                      <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
+                      <div className="relative w-full aspect-[4/3] bg-zinc-100 overflow-hidden">
                         <img
                           src={sim.photos[0] || "/main.jpg"}
                           alt=""
@@ -1446,7 +1447,7 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                         <img
                           src={sim.photos[0] || "/main.jpg"}
                           alt={simTitle}
-                          className="relative z-[1] w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                          className="absolute inset-0 z-[1] w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                           loading="lazy"
                           referrerPolicy="no-referrer"
                         />

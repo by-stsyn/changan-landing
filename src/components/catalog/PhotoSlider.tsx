@@ -34,7 +34,7 @@ export default function PhotoSlider({ photos = [], alt }: PhotoSliderProps) {
     <>
       <div
         onClick={openLightbox}
-        className="relative aspect-[4/3] bg-zinc-100 overflow-hidden group cursor-zoom-in"
+        className="relative w-full aspect-[4/3] bg-zinc-100 overflow-hidden group cursor-zoom-in"
       >
         {!loaded[current] && (
           <div className="absolute inset-0 bg-zinc-200 animate-pulse z-10" />
@@ -53,7 +53,7 @@ export default function PhotoSlider({ photos = [], alt }: PhotoSliderProps) {
           src={activeUrl}
           alt={`${alt} — фото ${current + 1}`}
           referrerPolicy="no-referrer"
-          className={`relative z-[1] w-full h-full object-contain transition-opacity duration-300 ${
+          className={`absolute inset-0 z-[1] w-full h-full object-contain transition-opacity duration-300 ${
             loaded[current] ? "opacity-100" : "opacity-0"
           }`}
           loading="lazy"
