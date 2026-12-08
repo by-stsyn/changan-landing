@@ -12,8 +12,8 @@ import LeadForm from "./LeadForm";
 const BULLETS = [
   {
     icon: Percent,
-    title: "Прямая выгода до 800 000 ₽",
-    desc: "Суммарная привилегия дилера и дистрибьютора на весь модельный ряд Changan",
+    title: "Прямая выгода до 1 240 000 ₽",
+    desc: "Максимальная привилегия дилера и дистрибьютора на автомобили в наличии до конца года",
   },
   {
     icon: CreditCard,
@@ -41,14 +41,14 @@ export default function Benefits() {
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-600 mb-2.5">
                 <ShieldCheck className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Персональные условия покупки</span>
+                <span>Условия до конца года · До изменения утильсбора</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-900 tracking-tight leading-tight mb-3">
                 Получите максимальную{" "}
                 <span className="font-semibold text-zinc-900">выгоду от дилера</span>
               </h2>
               <p className="text-zinc-500 text-sm sm:text-base leading-relaxed max-w-xl">
-                Специальные квоты официального дилера Changan «Прагматика» Купчино действуют ограниченное время. Зафиксируйте условия без предоплаты.
+                Успейте приобрести Changan из&nbsp;наличия с&nbsp;ЭПТС по&nbsp;ценам до&nbsp;индексации утильсбора. Специальные квоты «Прагматика» Купчино действуют до&nbsp;конца года&nbsp;— зафиксируйте условия без предоплаты.
               </p>
             </div>
 

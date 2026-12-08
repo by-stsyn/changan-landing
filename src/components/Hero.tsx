@@ -29,28 +29,36 @@ export default function Hero({ onScrollToCatalog, onCTAClick, onGetFinalPrice }:
 
       {/* 2. Content Container: Wide enough so headline, UTPs, and buttons never wrap awkwardly */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-xl lg:max-w-2xl space-y-6 sm:space-y-8">
-          {/* Dealer Price Guarantee Kicker — single line on desktop */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded bg-white/[0.06] border border-white/15 backdrop-blur-md text-xs sm:text-[13px] text-zinc-200">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
-            <span className="leading-snug sm:whitespace-nowrap">
-              Есть предложение от&nbsp;другого дилера?{" "}
-              <strong className="text-white font-semibold whitespace-nowrap">
-                Сделаем цену ещё выгоднее
-              </strong>
+        <div className="max-w-xl lg:max-w-2xl space-y-5 sm:space-y-7">
+          {/* Editorial Kicker: Recycling fee & year-end terms */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 text-xs sm:text-[13px] tracking-wide">
+            <span className="font-semibold text-orange-400 uppercase tracking-[0.08em]">
+              До&nbsp;повышения утильсбора
+            </span>
+            <span className="hidden sm:inline text-zinc-600" aria-hidden="true">·</span>
+            <span className="text-zinc-200 font-medium">
+              Выгодные условия до&nbsp;конца года
             </span>
           </div>
 
-          {/* Main Headline: 2 clean lines without breaking 800 000 ₽ */}
-          <h1 className="text-[26px] sm:text-4xl lg:text-[48px] font-black tracking-tight text-white leading-[1.12]">
-            Новые Changan <br />
-            <span className="inline-block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300 whitespace-nowrap">
-              с&nbsp;выгодой до&nbsp;800&nbsp;000&nbsp;₽
-            </span>
-          </h1>
+          {/* Main Headline: Clean hierarchy without breaking 1 240 000 ₽ */}
+          <div className="space-y-3 sm:space-y-4">
+            <h1 className="text-[26px] sm:text-4xl lg:text-[48px] font-black tracking-tight text-white leading-[1.12]">
+              Новые Changan
+              <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300">
+                с&nbsp;выгодой{" "}
+                <span className="whitespace-nowrap">до&nbsp;1&nbsp;240&nbsp;000&nbsp;₽</span>
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-lg">
+              Успейте зафиксировать цену на&nbsp;автомобили с&nbsp;ЭПТС в&nbsp;наличии до&nbsp;изменения утильсбора и&nbsp;конца года. Есть расчёт от&nbsp;другого дилера&nbsp;—{" "}
+              <span className="text-white font-medium">сделаем предложение выгоднее.</span>
+            </p>
+          </div>
 
           {/* Mobile Car Image Showcase */}
-          <div className="sm:hidden relative w-full aspect-[16/9] rounded overflow-hidden my-3 border border-white/15 bg-zinc-900">
+          <div className="sm:hidden relative w-full aspect-[16/9] rounded overflow-hidden my-2 border border-white/15 bg-zinc-900">
             <img
               src="/main.banner.webp"
               alt="Новые автомобили Changan в наличии"

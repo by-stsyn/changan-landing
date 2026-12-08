@@ -175,7 +175,7 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
               >
                 <div>
                   <div className="font-semibold text-sm text-zinc-950">Кредит от 0,01% и Trade-in</div>
-                  <div className="text-xs text-zinc-500 mt-0.5">Выгода до 800 000 ₽</div>
+                  <div className="text-xs text-zinc-500 mt-0.5">Выгода до 1 240 000 ₽ до конца года</div>
                 </div>
                 <ArrowRight size={16} className="text-zinc-400" />
               </button>

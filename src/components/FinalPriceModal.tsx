@@ -52,16 +52,16 @@ export default function FinalPriceModal({ isOpen, onClose }: FinalPriceModalProp
             <X size={16} />
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 pr-10">
             <div className="w-10 h-10 bg-orange-50 border border-orange-200 rounded-lg flex items-center justify-center flex-shrink-0 text-orange-600">
               <Tag className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-zinc-900 font-bold text-lg leading-tight">
-                Получить финальную цену
+                Фиксация финальной цены
               </h3>
               <p className="text-zinc-500 text-xs mt-0.5">
-                Расчёт за 5 минут с учётом всех выгод и акций
+                До изменения утильсбора · расчёт за 5 минут
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function FinalPriceModal({ isOpen, onClose }: FinalPriceModalProp
             <div className="flex items-start gap-2.5 text-xs text-zinc-800">
               <ShieldCheck className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Гарантия лучшей цены:</strong> есть расчёт от другого дилера? Сделаем цену выгоднее!
+                <strong>Выгода до 1 240 000 ₽ до конца года:</strong> фиксируем стоимость авто с ЭПТС до индексации утильсбора и перебиваем расчёт другого дилера
               </span>
             </div>
             <div className="flex items-start gap-2.5 text-xs text-zinc-800">
@@ -85,14 +85,14 @@ export default function FinalPriceModal({ isOpen, onClose }: FinalPriceModalProp
           </div>
 
           <p className="text-zinc-600 text-xs mb-4 leading-relaxed">
-            Укажите телефон — специалист отдела продаж рассчитает персональную стоимость автомобиля с максимальной выгодой:
+            Укажите телефон — специалист отдела продаж рассчитает персональную стоимость автомобиля с максимальной выгодой до конца года:
           </p>
 
           <LeadForm
             formType="hero_final_price"
-            submitLabel="Зафиксировать финальную цену"
+            submitLabel="Зафиксировать цену до конца года"
             extraFields={{
-              "Предложение": "Фиксация финальной цены + зимняя резина при бронировании",
+              "Предложение": "Фиксация цены до конца года и изменения утильсбора (выгода до 1 240 000 ₽) + зимняя резина",
             }}
             onSuccess={() => setTimeout(onClose, 3000)}
           />
