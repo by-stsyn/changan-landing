@@ -1,4 +1,4 @@
-import { getStoredUtmParams, persistUtmParams } from "../components/calltouch";
+import { getStoredUtmParams, persistUtmParams, sendToCalltouch } from "../components/calltouch";
 import { sendToDnm } from "./dnm";
 
 export interface SubmitApplicationParams {
@@ -20,6 +20,9 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     phone,
     formType,
     subject,
+    calltouchSubject,
+    calltouchComment,
+    calltouchTags,
     carTitle = "",
     carId = "",
     extraFields = {},
@@ -47,13 +50,25 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     // ignore storage errors
   }
 
-  // Note: Direct website -> Calltouch API submission is intentionally disabled.
-  // Per Changan DNM requirements, DNM itself triggers the Calltouch callback and
-  // attaches the call recording to the lead; sending directly from the site would
-  // cause duplicate callbacks. Calltouch tracking script in index.html stays active
-  // only for calltracking/sessionId attribution.
+  // 1. Calltouch Requests API (site_id 62069) for lead log & analytics attribution
+  // (Auto-callback is disabled in Calltouch 62069; DNM handles the single callback)
+  const calltouchPromise = sendToCalltouch({
+    fio: name || "Не указано",
+    phone,
+    subject: calltouchSubject || subject,
+    comment:
+      calltouchComment ||
+      [
+        `Форма: ${formType}`,
+        carTitle ? `Авто: ${carTitle}` : "",
+        carId ? `ID: ${carId}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | "),
+    tags: calltouchTags || ["changan_kupchino", formType].filter(Boolean).join(","),
+  });
 
-  // 1. Web3Forms email notification backup
+  // 2. Web3Forms email notification backup
   const web3FormsPromise = (async (): Promise<boolean> => {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -86,7 +101,7 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     }
   })();
 
-  // 2. Changan DNM Portal submission (via /dnm.php proxy + retry queue)
+  // 3. Changan DNM Portal submission (via /dnm.php proxy + retry queue)
   const dnmPromise = sendToDnm({
     name,
     phone,
@@ -98,12 +113,13 @@ export async function submitApplication(params: SubmitApplicationParams): Promis
     pageUrl,
   });
 
-  const [w3Result, dnmResult] = await Promise.all([
+  const [ctResult, w3Result, dnmResult] = await Promise.all([
+    calltouchPromise,
     web3FormsPromise,
     dnmPromise,
   ]);
 
-  const delivered = dnmResult || w3Result;
+  const delivered = dnmResult || ctResult || w3Result;
 
   if (delivered) {
     if (typeof window !== "undefined" && window.ym) {
