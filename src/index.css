@@ -63,8 +63,27 @@
     animation: fade-in 0.25s ease both;
   }
 
+  @keyframes festive-bulb-twinkle {
+    0%, 100% { opacity: 0.62; }
+    50% { opacity: 1; }
+  }
+
   .animate-pulse-glow {
     animation: pulse-glow 2s infinite;
+  }
+
+  .festive-bulb-glow {
+    animation-name: festive-bulb-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: opacity;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .festive-bulb-glow {
+      animation: none;
+      opacity: 0.9;
+    }
   }
 }
 

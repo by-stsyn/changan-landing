@@ -34,6 +34,7 @@ import {
 import { Car, EquipmentGroup } from "../types/car";
 import { formatPrice, formatDrive, getCarTitle } from "../utils/format";
 import Footer from "../components/Footer";
+import HeaderGarland from "../components/HeaderGarland";
 import { YandexMapEmbed } from "../components/FinalCTA";
 import PhoneInput from "../components/PhoneInput";
 import RollingNumber from "../components/RollingNumber";
@@ -942,6 +943,8 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
             </span>
           </div>
         </div>
+
+        <HeaderGarland />
       </header>
 
       <main className="pt-24 lg:pt-[72px]">

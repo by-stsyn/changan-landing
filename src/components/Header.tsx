@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Phone, Menu, X, ArrowRight } from "lucide-react";
+import { Phone, Menu, X, ArrowRight, Snowflake } from "lucide-react";
+import HeaderGarland from "./HeaderGarland";
+import { useFestive } from "../context/FestiveContext";
 
 interface HeaderProps {
   onCTAClick: () => void;
@@ -8,6 +10,7 @@ interface HeaderProps {
 
 export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { enabled: festiveEnabled, toggle: toggleFestive } = useFestive();
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -92,6 +95,29 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
               </a>
 
               <button
+                type="button"
+                onClick={toggleFestive}
+                aria-pressed={festiveEnabled}
+                aria-label={
+                  festiveEnabled
+                    ? "Выключить новогоднее оформление"
+                    : "Включить новогоднее оформление"
+                }
+                title={
+                  festiveEnabled
+                    ? "Выключить снег и гирлянду"
+                    : "Включить снег и гирлянду"
+                }
+                className={`hidden sm:flex items-center justify-center w-9 h-9 border transition-colors shrink-0 cursor-pointer ${
+                  festiveEnabled
+                    ? "border-orange-200 bg-orange-50/70 text-orange-600 hover:border-orange-400 hover:bg-orange-50"
+                    : "border-zinc-200 bg-white text-zinc-400 hover:border-zinc-400 hover:text-zinc-700"
+                }`}
+              >
+                <Snowflake size={16} />
+              </button>
+
+              <button
                 onClick={onCTAClick}
                 className="bg-zinc-950 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold px-3.5 py-2 sm:px-5 sm:py-2.5 transition-colors duration-150 whitespace-nowrap text-xs tracking-wide cursor-pointer shrink-0"
               >
@@ -121,6 +147,9 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
             </span>
           </div>
         </div>
+
+        {/* Slim New Year's catenary garland hanging cleanly below the header */}
+        <HeaderGarland />
       </header>
 
       {/* Mobile Drawer Menu */}
@@ -178,6 +207,26 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
                   <div className="text-xs text-zinc-500 mt-0.5">Выгода до 1 240 000 ₽ до конца года</div>
                 </div>
                 <ArrowRight size={16} className="text-zinc-400" />
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleFestive}
+                aria-pressed={festiveEnabled}
+                className="w-full flex items-center justify-between py-3 px-4 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-left transition-colors"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Snowflake
+                    size={16}
+                    className={festiveEnabled ? "text-orange-600" : "text-zinc-400"}
+                  />
+                  <span className="font-medium text-sm text-zinc-900">
+                    Новогоднее оформление
+                  </span>
+                </div>
+                <span className="text-xs font-semibold text-zinc-600">
+                  {festiveEnabled ? "Вкл" : "Выкл"}
+                </span>
               </button>
             </div>
 

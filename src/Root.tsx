@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import App from "./App";
 import CarDetailRoute from "./pages/CarDetailRoute";
 import PrivacyPolicyModal from "./components/PrivacyPolicyModal";
+import SnowfallOverlay from "./components/SnowfallOverlay";
+import { FestiveProvider } from "./context/FestiveContext";
 import { persistUtmParams } from "./components/calltouch";
 import { flushDnmQueue } from "./utils/dnm";
 
@@ -80,8 +82,9 @@ export default function Root() {
   const carMatch = path.match(/^\/car\/([^/]+)\/?$/);
 
   return (
-    <>
+    <FestiveProvider>
       {carMatch ? <CarDetailRoute vin={carMatch[1]} /> : <App />}
+      <SnowfallOverlay />
       <PrivacyPolicyModal
         isOpen={isPrivacyModalOpen}
         onClose={() => {
@@ -91,6 +94,6 @@ export default function Root() {
           }
         }}
       />
-    </>
+    </FestiveProvider>
   );
 }

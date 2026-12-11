@@ -1,4 +1,8 @@
+import { useFestive } from "../context/FestiveContext";
+
 export default function Footer() {
+  const { enabled: festiveEnabled, toggle: toggleFestive } = useFestive();
+
   return (
     <footer className="bg-zinc-50 text-zinc-600 border-t border-zinc-200/90">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -35,7 +39,7 @@ export default function Footer() {
                 +7 (812) 760-85-08
               </a>
             </div>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
               <a
                 href="/privacy-policy.pdf"
                 className="text-zinc-500 hover:text-orange-600 underline underline-offset-4 transition-colors"
@@ -46,6 +50,14 @@ export default function Footer() {
               >
                 Политика конфиденциальности и обработки данных
               </a>
+              <span className="text-zinc-300" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={toggleFestive}
+                className="text-zinc-500 hover:text-orange-600 underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                Новогоднее оформление: {festiveEnabled ? "вкл" : "выкл"}
+              </button>
             </div>
           </div>
         </div>
