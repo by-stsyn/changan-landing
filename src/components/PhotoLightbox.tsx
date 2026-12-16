@@ -164,6 +164,11 @@ export default function PhotoLightbox({
             src={list[index] || "/main.jpg"}
             alt={`${alt} — фото ${index + 1}`}
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              if (e.currentTarget.dataset.fb) return;
+              e.currentTarget.dataset.fb = "1";
+              e.currentTarget.src = "/main.jpg";
+            }}
             className={`transition-transform duration-200 rounded ${
               zoomed
                 ? "max-w-none max-h-none w-auto h-auto scale-150 origin-center"
@@ -219,6 +224,11 @@ export default function PhotoLightbox({
                   className="w-full h-full object-contain"
                   loading="lazy"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    if (e.currentTarget.dataset.fb) return;
+                    e.currentTarget.dataset.fb = "1";
+                    e.currentTarget.src = "/main.jpg";
+                  }}
                 />
               </button>
             ))}

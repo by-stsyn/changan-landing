@@ -8,41 +8,79 @@ import {
 } from "../utils/festive";
 
 /**
- * Draws a crisp, airy 6-point winter crystal with subtle cool-slate edge
- * so flakes read delicately over both dark Hero and bright white Catalog surfaces.
+ * Pre-renders a crisp soft radial snowflake sprite with subtle glacier-blue rim
+ * so falling snow reads unmistakably on both dark Hero and bright white sections.
  */
-function drawCrystal(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  rotation: number,
-  opacity: number
-) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  ctx.lineCap = "round";
+function buildDotSprite(size = 28): HTMLCanvasElement {
+  const off = document.createElement("canvas");
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext("2d");
+  if (!octx) return off;
 
-  // Whisper-subtle glacier contour so crystal remains gently visible on white backgrounds
-  ctx.strokeStyle = `rgba(148, 178, 208, ${(opacity * 0.42).toFixed(3)})`;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  for (let i = 0; i < 3; i++) {
-    const angle = (i * Math.PI) / 3;
-    const dx = Math.cos(angle) * radius;
-    const dy = Math.sin(angle) * radius;
-    ctx.moveTo(-dx, -dy);
-    ctx.lineTo(dx, dy);
-  }
-  ctx.stroke();
+  const c = size / 2;
+  const grad = octx.createRadialGradient(c, c, 0, c, c, c);
+  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  grad.addColorStop(0.46, "rgba(240, 249, 255, 0.96)");
+  grad.addColorStop(0.74, "rgba(125, 211, 252, 0.55)");
+  grad.addColorStop(0.92, "rgba(56, 132, 204, 0.22)");
+  grad.addColorStop(1, "rgba(56, 132, 204, 0)");
 
-  // Crisp snow-white core
-  ctx.strokeStyle = `rgba(255, 255, 255, ${opacity.toFixed(3)})`;
-  ctx.lineWidth = 0.85;
-  ctx.stroke();
+  octx.fillStyle = grad;
+  octx.beginPath();
+  octx.arc(c, c, c, 0, Math.PI * 2);
+  octx.fill();
 
-  ctx.restore();
+  return off;
+}
+
+/**
+ * Pre-renders a delicate 6-branch dendritic snow crystal sprite with icy sky-blue contour
+ * so crystals look festive and sharp over both dark Hero and white catalog surfaces.
+ */
+function buildCrystalSprite(size = 44): HTMLCanvasElement {
+  const off = document.createElement("canvas");
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext("2d");
+  if (!octx) return off;
+
+  const c = size / 2;
+  const r = c - 3;
+
+  octx.translate(c, c);
+  octx.lineCap = "round";
+
+  const drawArms = (stroke: string, width: number) => {
+    octx.strokeStyle = stroke;
+    octx.lineWidth = width;
+    octx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      octx.moveTo(0, 0);
+      octx.lineTo(cos * r, sin * r);
+
+      const bx = cos * r * 0.56;
+      const by = sin * r * 0.56;
+      const branchLen = r * 0.3;
+      const a1 = a + Math.PI / 4;
+      const a2 = a - Math.PI / 4;
+      octx.moveTo(bx, by);
+      octx.lineTo(bx + Math.cos(a1) * branchLen, by + Math.sin(a1) * branchLen);
+      octx.moveTo(bx, by);
+      octx.lineTo(bx + Math.cos(a2) * branchLen, by + Math.sin(a2) * branchLen);
+    }
+    octx.stroke();
+  };
+
+  // Glacier-blue edge contrast so crystal pops even on #ffffff cards
+  drawArms("rgba(56, 132, 204, 0.55)", 2.9);
+  drawArms("rgba(186, 230, 253, 0.9)", 1.9);
+  drawArms("rgba(255, 255, 255, 1)", 1.15);
+
+  return off;
 }
 
 export default function SnowfallOverlay() {
@@ -50,12 +88,16 @@ export default function SnowfallOverlay() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    if (!enabled || reducedMotion) return;
+    if (!enabled) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
+
+    const dotSprite = buildDotSprite(28);
+    const crystalSprite = buildCrystalSprite(44);
+    const speedFactor = reducedMotion ? 0.55 : 1;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -75,7 +117,8 @@ export default function SnowfallOverlay() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = getSnowflakeCount(width, false);
+      const rawCount = getSnowflakeCount(width, false);
+      const targetCount = reducedMotion ? Math.round(rawCount * 0.6) : rawCount;
       if (flakes.length !== targetCount) {
         flakes = createSnowflakes(targetCount, width, height);
       }
@@ -86,27 +129,29 @@ export default function SnowfallOverlay() {
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        if (f.kind === "crystal") {
-          drawCrystal(ctx, f.x, f.y, f.radius, f.rotation, f.opacity);
-        } else {
-          // Soft translucent frost halo (keeps flakes lightly readable over white sections)
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.radius + 0.55, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(148, 178, 208, ${(f.opacity * 0.28).toFixed(3)})`;
-          ctx.fill();
+        ctx.globalAlpha = f.opacity;
 
-          // Bright icy-white center
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(3)})`;
-          ctx.fill();
+        if (f.kind === "crystal") {
+          const drawSize = f.radius * 3.0;
+          const half = drawSize / 2;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rotation);
+          ctx.drawImage(crystalSprite, -half, -half, drawSize, drawSize);
+          ctx.restore();
+        } else {
+          const drawSize = f.radius * 3.1;
+          const half = drawSize / 2;
+          ctx.drawImage(dotSprite, f.x - half, f.y - half, drawSize, drawSize);
         }
       }
+
+      ctx.globalAlpha = 1;
     };
 
     const tick = (now: number) => {
       if (isPaused) return;
-      const dt = (now - lastTime) / 1000;
+      const dt = ((now - lastTime) / 1000) * speedFactor;
       lastTime = now;
       elapsed += Math.min(Math.max(dt, 0), 0.05);
 
@@ -153,7 +198,7 @@ export default function SnowfallOverlay() {
     };
   }, [enabled, reducedMotion]);
 
-  if (!enabled || reducedMotion) {
+  if (!enabled) {
     return null;
   }
 
@@ -162,7 +207,7 @@ export default function SnowfallOverlay() {
       ref={canvasRef}
       data-testid="snowfall-canvas"
       aria-hidden="true"
-      className="fixed inset-0 z-40 pointer-events-none select-none"
+      className="fixed inset-0 z-[45] pointer-events-none select-none"
       style={{ touchAction: "none" }}
     />
   );

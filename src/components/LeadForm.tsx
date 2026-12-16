@@ -3,6 +3,7 @@ import { Phone, User, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import PhoneInput from "./PhoneInput";
 import { isPhoneValid } from "../utils/phoneMask";
 import { submitApplication } from "../utils/submitLead";
+import SnowCap from "./SnowCap";
 
 interface LeadFormProps {
   formType: string;
@@ -152,23 +153,26 @@ export default function LeadForm({
       {isError && (
         <div className="text-red-500 text-xs px-1">Ошибка отправки. Попробуйте ещё раз.</div>
       )}
-      <button
-        type="submit"
-        disabled={isSubmitting || !phoneReady || !consent}
-        className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-md transition-all duration-150 shadow-sm flex items-center justify-center gap-2 text-sm tracking-wide group"
-      >
-        {isSubmitting ? (
-          <>
-            <Loader2 size={16} className="animate-spin" />
-            <span>Отправка...</span>
-          </>
-        ) : (
-          <>
-            <span>{submitLabel}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
-          </>
-        )}
-      </button>
+      <div className="relative">
+        <SnowCap variant="button" />
+        <button
+          type="submit"
+          disabled={isSubmitting || !phoneReady || !consent}
+          className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-md transition-all duration-150 shadow-sm flex items-center justify-center gap-2 text-sm tracking-wide group"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              <span>Отправка...</span>
+            </>
+          ) : (
+            <>
+              <span>{submitLabel}</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }

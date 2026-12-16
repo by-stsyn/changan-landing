@@ -4,6 +4,8 @@ import { Car, Filters } from "../../types/car";
 import { useCars } from "../../hooks/useCars";
 import CarCard from "./CarCard";
 import FiltersPanel from "./Filters";
+import SnowCap from "../SnowCap";
+import { useFestive } from "../../context/FestiveContext";
 
 const SKELETON_COUNT = 6;
 
@@ -27,6 +29,7 @@ function SkeletonCard() {
 }
 
 export default function Catalog({ onBook }: CatalogProps) {
+  const { enabled: festiveEnabled } = useFestive();
   const { cars, loading, error, total } = useCars();
   const [filters, setFilters] = useState<Filters>({ model: "", priceMin: 0, priceMax: 0, bodyType: "" });
   const [visibleCount, setVisibleCount] = useState(9);
@@ -93,7 +96,11 @@ export default function Catalog({ onBook }: CatalogProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-6 ${
+            festiveEnabled ? "gap-y-10 sm:gap-y-11" : "gap-y-5 sm:gap-y-6"
+          }`}
+        >
           {loading
             ? Array.from({ length: SKELETON_COUNT }).map((_, i) => <SkeletonCard key={i} />)
             : visibleCars.map((car) => (
@@ -109,11 +116,12 @@ export default function Catalog({ onBook }: CatalogProps) {
         )}
 
         {hasMore && (
-          <div className="text-center mt-10">
+          <div className="text-center mt-12">
             <button
               onClick={() => setVisibleCount((c) => c + 6)}
-              className="bg-white hover:bg-zinc-900 border border-zinc-300 hover:border-zinc-900 text-zinc-900 hover:text-white font-semibold px-8 py-3 rounded-md transition-all duration-150 shadow-xs text-sm tabular-nums whitespace-nowrap"
+              className="relative bg-white hover:bg-zinc-900 border border-zinc-300 hover:border-zinc-900 text-zinc-900 hover:text-white font-semibold px-8 py-3 rounded-md transition-all duration-150 shadow-xs text-sm tabular-nums whitespace-nowrap"
             >
+              <SnowCap variant="button" />
               Показать ещё ({filteredCars.length - visibleCount})
             </button>
           </div>

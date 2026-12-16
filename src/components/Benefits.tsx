@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Timer from "./Timer";
 import LeadForm from "./LeadForm";
+import SnowCap from "./SnowCap";
 
 const BULLETS = [
   {
@@ -39,16 +40,21 @@ export default function Benefits() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-600 mb-2.5">
+              <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-orange-600 mb-2.5">
                 <ShieldCheck className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Условия до конца года · До изменения утильсбора</span>
+                <span>До повышения утильсбора · Условия до конца года</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-900 tracking-tight leading-tight mb-3">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-900 tracking-tight leading-[1.24] mb-3">
                 Получите максимальную{" "}
                 <span className="font-semibold text-zinc-900">выгоду от дилера</span>
               </h2>
-              <p className="text-zinc-500 text-sm sm:text-base leading-relaxed max-w-xl">
-                Успейте приобрести Changan из&nbsp;наличия с&nbsp;ЭПТС по&nbsp;ценам до&nbsp;индексации утильсбора. Специальные квоты «Прагматика» Купчино действуют до&nbsp;конца года&nbsp;— зафиксируйте условия без предоплаты.
+              <p className="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                Успейте приобрести Changan из&nbsp;наличия с&nbsp;ЭПТС{" "}
+                <strong className="text-orange-600 font-semibold">
+                  по&nbsp;ценам до&nbsp;индексации утильсбора
+                </strong>
+                . Специальные квоты «Прагматика» Купчино действуют{" "}
+                <strong className="text-zinc-900 font-semibold">до&nbsp;конца года</strong>&nbsp;— зафиксируйте условия без предоплаты.
               </p>
             </div>
 
@@ -82,7 +88,8 @@ export default function Benefits() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-zinc-50/90 rounded-lg p-5 sm:p-7 border border-zinc-200/90 shadow-xs">
+            <div className="relative bg-zinc-50/90 rounded-lg p-5 sm:p-7 border border-zinc-200/90 shadow-xs">
+              <SnowCap variant="card" />
               <div className="text-zinc-900 font-bold text-lg tracking-tight mb-1">
                 Расчёт персонального предложения
               </div>

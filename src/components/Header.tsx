@@ -52,7 +52,7 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
                 />
               </a>
 
-              <div className="hidden md:flex items-center gap-3.5 shrink-0">
+              <div className="hidden min-[1400px]:flex items-center gap-3.5 shrink-0">
                 <div className="w-px h-7 bg-zinc-200 shrink-0" />
                 <div className="leading-tight shrink-0">
                   <div className="font-bold text-zinc-950 text-[13px] tracking-tight whitespace-nowrap">
@@ -66,7 +66,7 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
             </div>
 
             {/* 2. Center Zone: Clean Unboxed Address & Working Hours */}
-            <div className="hidden lg:flex items-center gap-3 text-xs text-zinc-600 shrink-0">
+            <div className="hidden xl:flex items-center gap-3 text-xs text-zinc-600 shrink-0">
               <span className="text-zinc-900 font-medium whitespace-nowrap">
                 Санкт-Петербург, ул. Малая Балканская, д.&nbsp;57
               </span>
@@ -137,7 +137,7 @@ export default function Header({ onCTAClick, onScrollToCatalog }: HeaderProps) {
         </div>
 
         {/* Clean Unboxed Mobile/Tablet Address & Working Hours Bar */}
-        <div className="lg:hidden bg-zinc-50 border-t border-zinc-200/70 px-4 sm:px-6 py-1.5">
+        <div className="xl:hidden bg-zinc-50 border-t border-zinc-200/70 px-4 sm:px-6 py-1.5">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[11px] text-zinc-600">
             <span className="font-medium text-zinc-800 truncate">
               СПб, ул. Малая Балканская, д. 57

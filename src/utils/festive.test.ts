@@ -19,9 +19,9 @@ test("getSnowflakeCount scales gently by viewport and respects reducedMotion", (
   const tabletCount = getSnowflakeCount(768, false);
   const desktopCount = getSnowflakeCount(1440, false);
 
-  assert.ok(mobileCount > 0 && mobileCount <= 22, "mobile count should stay lightweight");
-  assert.ok(tabletCount > mobileCount && tabletCount <= 32, "tablet count should scale modestly");
-  assert.ok(desktopCount > tabletCount && desktopCount <= 45, "desktop count should stay non-intrusive");
+  assert.ok(mobileCount > 0 && mobileCount <= 36, "mobile count should stay lightweight");
+  assert.ok(tabletCount > mobileCount && tabletCount <= 56, "tablet count should scale modestly");
+  assert.ok(desktopCount > tabletCount && desktopCount <= 80, "desktop count should stay non-intrusive");
 });
 
 test("createSnowflakes produces deterministic, bounded particles", () => {
@@ -34,8 +34,8 @@ test("createSnowflakes produces deterministic, bounded particles", () => {
   for (const flake of first) {
     assert.ok(flake.x >= 0 && flake.x <= 1440);
     assert.ok(flake.y >= 0 && flake.y <= 900);
-    assert.ok(flake.radius >= 1 && flake.radius <= 5);
-    assert.ok(flake.opacity >= 0.2 && flake.opacity <= 0.7);
+    assert.ok(flake.radius >= 1.5 && flake.radius <= 8);
+    assert.ok(flake.opacity >= 0.4 && flake.opacity <= 0.95);
     assert.ok(flake.speedY > 0);
   }
 });

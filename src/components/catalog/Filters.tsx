@@ -1,6 +1,7 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { Car, Filters as FiltersType } from "../../types/car";
 import { formatPrice } from "../../utils/format";
+import SnowCap from "../SnowCap";
 
 interface FiltersProps {
   cars: Car[];
@@ -26,7 +27,8 @@ export default function Filters({ cars, filters, onChange }: FiltersProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg border border-zinc-200/90 shadow-xs p-5 mb-8">
+    <div className="relative bg-white rounded-lg border border-zinc-200/90 shadow-xs p-5 mb-9">
+      <SnowCap variant="card" />
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-zinc-100">
         <div className="flex items-center gap-2 text-zinc-900 font-semibold text-sm">
           <SlidersHorizontal size={15} className="text-orange-600" />

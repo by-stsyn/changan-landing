@@ -181,9 +181,11 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
   const list = Array.isArray(photos) && photos.length > 0 ? photos : ["/main.jpg"];
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setActiveIndex(0);
+    setFailedUrls({});
   }, [photos]);
 
   const handlePrev = (e: React.MouseEvent) => {
@@ -196,7 +198,10 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
     setActiveIndex((prev) => (prev === list.length - 1 ? 0 : prev + 1));
   };
 
-  const activeUrl = list[activeIndex] || "/main.jpg";
+  const rawUrl = list[activeIndex] || "/main.jpg";
+  const activeUrl = failedUrls[rawUrl] ? "/main.jpg" : rawUrl;
+  const markFailed = (url: string) =>
+    setFailedUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
 
   return (
     <>
@@ -211,6 +216,7 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
+            onError={() => markFailed(rawUrl)}
             className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none select-none"
           />
 
@@ -219,6 +225,7 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
             alt={`${alt} — фото ${activeIndex + 1}`}
             className="absolute inset-0 z-[1] w-full h-full object-contain transition-all duration-300"
             referrerPolicy="no-referrer"
+            onError={() => markFailed(rawUrl)}
           />
 
           {/* Top badges on gallery */}
@@ -286,11 +293,12 @@ function InteractiveGallery({ photos, alt }: { photos: string[]; alt: string }) 
                   }`}
                 >
                   <img
-                    src={url}
+                    src={failedUrls[url] ? "/main.jpg" : url}
                     alt={`${alt} миниатюра ${idx + 1}`}
                     className="w-full h-full object-contain"
                     loading="lazy"
                     referrerPolicy="no-referrer"
+                    onError={() => markFailed(url)}
                   />
                 </button>
               ))}
@@ -1445,6 +1453,11 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                           alt=""
                           aria-hidden="true"
                           referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            if (e.currentTarget.dataset.fb) return;
+                            e.currentTarget.dataset.fb = "1";
+                            e.currentTarget.src = "/main.jpg";
+                          }}
                           className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35 pointer-events-none select-none"
                         />
                         <img
@@ -1453,6 +1466,11 @@ export default function CarDetailPage({ car, allCars = [] }: CarDetailPageProps)
                           className="absolute inset-0 z-[1] w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                           loading="lazy"
                           referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            if (e.currentTarget.dataset.fb) return;
+                            e.currentTarget.dataset.fb = "1";
+                            e.currentTarget.src = "/main.jpg";
+                          }}
                         />
                         <div className="absolute top-2.5 left-2.5 z-[2] bg-white/95 text-zinc-900 text-[11px] font-semibold px-2 py-0.5 rounded border border-zinc-200">
                           В наличии с ЭПТС

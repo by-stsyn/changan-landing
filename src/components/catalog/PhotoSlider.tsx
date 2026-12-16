@@ -10,10 +10,12 @@ interface PhotoSliderProps {
 export default function PhotoSlider({ photos = [], alt }: PhotoSliderProps) {
   const [current, setCurrent] = useState(0);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
+  const [failed, setFailed] = useState<Record<number, boolean>>({});
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const list = Array.isArray(photos) && photos.length > 0 ? photos : ["/main.jpg"];
-  const activeUrl = list[current] || "/main.jpg";
+  const rawUrl = list[current] || "/main.jpg";
+  const activeUrl = failed[current] ? "/main.jpg" : rawUrl;
 
   function prev(e: React.MouseEvent) {
     e.stopPropagation();
@@ -58,7 +60,12 @@ export default function PhotoSlider({ photos = [], alt }: PhotoSliderProps) {
           }`}
           loading="lazy"
           onLoad={() => setLoaded((prev) => ({ ...prev, [current]: true }))}
-          onError={() => setLoaded((prev) => ({ ...prev, [current]: true }))}
+          onError={() => {
+            if (!failed[current]) {
+              setFailed((prev) => ({ ...prev, [current]: true }));
+            }
+            setLoaded((prev) => ({ ...prev, [current]: true }));
+          }}
         />
 
         {/* Expand Photo Button */}

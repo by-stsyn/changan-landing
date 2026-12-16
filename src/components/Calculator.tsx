@@ -3,6 +3,7 @@ import { Percent, ShieldCheck } from "lucide-react";
 import { formatPrice } from "../utils/format";
 import LeadForm from "./LeadForm";
 import RollingNumber from "./RollingNumber";
+import SnowCap from "./SnowCap";
 
 const MIN_PRICE = 1500000;
 const MAX_PRICE = 7000000;
@@ -186,7 +187,8 @@ export default function Calculator() {
 
           {/* Right Column: Summary + Form (Light Theme) */}
           <div className="lg:col-span-5">
-            <div className="bg-white border border-zinc-200/90 rounded-lg p-5 sm:p-7 shadow-sm">
+            <div className="relative bg-white border border-zinc-200/90 rounded-lg p-5 sm:p-7 shadow-sm">
+              <SnowCap variant="card" />
               <div className="pb-5 mb-5 border-b border-zinc-100">
                 <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-zinc-500 mb-1">
                   <span>Ориентировочный платёж</span>

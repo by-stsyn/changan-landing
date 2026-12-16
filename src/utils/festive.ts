@@ -67,24 +67,24 @@ export function createRng(seed: number): () => number {
 }
 
 /**
- * Adaptive, ultra-lightweight snowflake budget based on viewport width and motion preferences.
+ * Adaptive, lightweight snowflake budget based on viewport width and motion preferences.
  */
 export function getSnowflakeCount(viewportWidth: number, reducedMotion: boolean): number {
   if (reducedMotion || viewportWidth <= 0) {
     return 0;
   }
   if (viewportWidth < 640) {
-    return 18;
+    return 32;
   }
   if (viewportWidth < 1024) {
-    return 28;
+    return 52;
   }
-  return 40;
+  return 76;
 }
 
 /**
- * Generates delicately layered snowflakes (mostly soft dots, ~22% crisp miniature crystals)
- * that stay airy and never distract from car photos, prices, or text.
+ * Generates delicately layered snowflakes (soft flakes + ~28% crisp dendritic crystals)
+ * with balanced size and opacity so snow reads clearly across dark Hero and white sections.
  */
 export function createSnowflakes(
   count: number,
@@ -100,24 +100,24 @@ export function createSnowflakes(
   const flakes: SnowflakeParticle[] = [];
 
   for (let i = 0; i < count; i++) {
-    const depth = rand(); // 0 = distant/small/slow, 1 = nearer/slightly larger
-    const isCrystal = i % 5 === 0;
+    const depth = rand(); // 0 = distant/small/slow, 1 = nearer/brighter
+    const isCrystal = i % 7 === 0 || i % 7 === 3;
     const radius = isCrystal
-      ? 2.6 + depth * 1.8
-      : 1.3 + depth * 2.1;
+      ? 4.0 + depth * 3.4
+      : 2.0 + depth * 2.8;
 
     flakes.push({
       x: rand() * width,
       y: rand() * height,
       radius,
-      speedY: 16 + depth * 28,
-      driftAmp: 8 + rand() * 16,
+      speedY: 22 + depth * 38,
+      driftAmp: 12 + rand() * 20,
       driftFreq: 0.35 + rand() * 0.55,
       phase: rand() * Math.PI * 2,
-      opacity: 0.24 + depth * 0.36,
+      opacity: 0.48 + depth * 0.42,
       kind: isCrystal ? "crystal" : "dot",
       rotation: rand() * Math.PI * 2,
-      rotationSpeed: (rand() - 0.5) * 0.45,
+      rotationSpeed: (rand() - 0.5) * 0.65,
     });
   }
 

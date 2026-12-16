@@ -16,6 +16,7 @@ import { formatPrice } from "../utils/format";
 import PhoneInput from "./PhoneInput";
 import { isPhoneValid } from "../utils/phoneMask";
 import { submitApplication } from "../utils/submitLead";
+import SnowCap from "./SnowCap";
 
 const BRANDS = [
   "Kia", "Hyundai", "Toyota", "Volkswagen", "BMW", "Mercedes",
@@ -175,7 +176,8 @@ export default function TradeIn() {
 
           {/* Right Column: Express Valuation Form (Light Theme) */}
           <div className="lg:col-span-6">
-            <div className="bg-white rounded-lg p-5 sm:p-7 border border-zinc-200/90 shadow-sm">
+            <div className="relative bg-white rounded-lg p-5 sm:p-7 border border-zinc-200/90 shadow-sm">
+              <SnowCap variant="card" />
               <div className="mb-4">
                 <h3 className="text-base sm:text-lg font-bold text-zinc-900 tracking-tight">
                   Экспресс-оценка стоимости
@@ -332,23 +334,26 @@ export default function TradeIn() {
                   )}
 
                   {/* CTA Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting || !phoneReady || !consent}
-                    className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-md transition-all duration-150 shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide group"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Расчёт стоимости...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Рассчитать выгоду по Trade-in</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                      </>
-                    )}
-                  </button>
+                  <div className="relative">
+                    <SnowCap variant="button" />
+                    <button
+                      type="submit"
+                      disabled={isSubmitting || !phoneReady || !consent}
+                      className="w-full bg-orange-600 hover:bg-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3 rounded-md transition-all duration-150 shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide group"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Расчёт стоимости...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Рассчитать выгоду по Trade-in</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                        </>
+                      )}
+                    </button>
+                  </div>
 
                   <div className="text-[11px] text-zinc-500 text-center flex items-center justify-center gap-1.5 pt-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-orange-600 shrink-0" />

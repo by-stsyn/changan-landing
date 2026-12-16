@@ -4,6 +4,8 @@ import { Car } from "../../types/car";
 import { formatPrice, formatDrive, getCarTitle } from "../../utils/format";
 import PhotoSlider from "./PhotoSlider";
 import RollingNumber from "../RollingNumber";
+import SnowCap, { CardIcicles } from "../SnowCap";
+import { useFestive } from "../../context/FestiveContext";
 
 interface CarCardProps {
   car: Car;
@@ -26,6 +28,7 @@ const getNumber = (val: unknown): number => {
 };
 
 export default function CarCard({ car, onBook }: CarCardProps) {
+  const { enabled: festiveEnabled } = useFestive();
   const [discounts, setDiscounts] = useState<DiscountState>({
     tradein: true,
     credit: true,
@@ -72,10 +75,13 @@ export default function CarCard({ car, onBook }: CarCardProps) {
   ].filter(Boolean);
 
   return (
-    <div className="bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 shadow-xs hover:shadow-lg hover:shadow-zinc-900/5 transition-all duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col group">
-      <div className="relative">
+    <div className="relative bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 shadow-xs hover:shadow-lg hover:shadow-zinc-900/5 transition-all duration-200 hover:-translate-y-0.5 overflow-visible flex flex-col group">
+      <CardIcicles />
+      <div className="relative overflow-hidden rounded-t-lg">
         <PhotoSlider photos={car.photos} alt={title} />
-        <div className="absolute top-3 left-3 z-[2] pointer-events-none bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/80 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-2xs">
+        <div
+          className={`absolute ${festiveEnabled ? "top-7" : "top-3"} left-3 z-[2] pointer-events-none bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200/80 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-2xs transition-[top] duration-200`}
+        >
           В наличии с ЭПТС
         </div>
         {(car.vin || car.id) && (
@@ -269,8 +275,9 @@ export default function CarCard({ car, onBook }: CarCardProps) {
             </button>
             <button
               onClick={() => onBook(car)}
-              className="w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2.5 px-3 rounded-md transition-all duration-150 shadow-2xs flex items-center justify-center gap-1.5 text-xs sm:text-sm group/btn"
+              className="relative w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2.5 px-3 rounded-md transition-all duration-150 shadow-2xs flex items-center justify-center gap-1.5 text-xs sm:text-sm group/btn"
             >
+              <SnowCap variant="button" />
               <span>Бронь</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform shrink-0" />
             </button>

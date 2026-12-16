@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Phone, ArrowRight } from "lucide-react";
+import SnowCap from "./SnowCap";
 
 interface StickyButtonProps {
   onClick: () => void;
@@ -32,8 +33,9 @@ export default function StickyButton({ onClick }: StickyButtonProps) {
 
       <button
         onClick={onClick}
-        className="h-11 bg-orange-600 hover:bg-orange-500 text-white font-semibold px-4 rounded-md shadow-lg transition-all duration-150 text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 group"
+        className="relative h-11 bg-orange-600 hover:bg-orange-500 text-white font-semibold px-4 rounded-md shadow-lg transition-all duration-150 text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 group"
       >
+        <SnowCap variant="button" />
         <span>Получить предложение</span>
         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
       </button>

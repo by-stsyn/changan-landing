@@ -1,6 +1,7 @@
 import { MapPin, Phone, Clock, ShieldCheck } from "lucide-react";
 import LeadForm from "./LeadForm";
 import Contacts, { YandexMapEmbed } from "./Contacts";
+import SnowCap from "./SnowCap";
 
 export { YandexMapEmbed };
 
@@ -64,7 +65,8 @@ export default function FinalCTA() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-white border border-zinc-200/90 rounded-lg p-5 sm:p-7 shadow-sm">
+              <div className="relative bg-white border border-zinc-200/90 rounded-lg p-5 sm:p-7 shadow-sm">
+                <SnowCap variant="card" />
                 <div className="text-zinc-900 font-bold text-base sm:text-lg tracking-tight mb-1">
                   Запрос дилерского предложения
                 </div>
