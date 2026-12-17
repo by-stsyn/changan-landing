@@ -16,9 +16,9 @@ export default function Hero({ onScrollToCatalog, onCTAClick, onGetFinalPrice }:
       {/* 1. Desktop Background Image: Shifted right with smooth dark blend */}
       <div className="hidden sm:block absolute inset-0 z-0 select-none pointer-events-none overflow-hidden">
         <img
-          src="/main.banner.webp"
+          src="/main_banner_new_year.webp"
           alt="Новый Changan — Официальный дилер Прагматика Купчино"
-          className="w-full h-full object-cover object-[68%_center] scale-[1.06] translate-x-[6%] sm:translate-x-[8%] lg:translate-x-[10%]"
+          className="w-full h-full object-cover object-[58%_center] scale-[1.03] translate-x-[4%] sm:translate-x-[6%] lg:translate-x-[8%]"
           loading="eager"
         />
 
@@ -69,9 +69,9 @@ export default function Hero({ onScrollToCatalog, onCTAClick, onGetFinalPrice }:
           {/* Mobile Car Image Showcase */}
           <div className="sm:hidden relative w-full aspect-[16/9] rounded overflow-hidden my-1 border border-white/15 bg-zinc-900">
             <img
-              src="/main.banner.webp"
+              src="/main_banner_new_year.webp"
               alt="Новые автомобили Changan в наличии"
-              className="w-full h-full object-cover object-[55%_center]"
+              className="w-full h-full object-cover object-center"
               loading="eager"
             />
           </div>
